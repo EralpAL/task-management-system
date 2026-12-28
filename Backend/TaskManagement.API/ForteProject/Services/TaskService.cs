@@ -30,7 +30,7 @@ namespace ForteProject.Services
 
                 if (task == null)
                 {
-                    return ApiResponseDto<TaskItemDto>.ErrorResult("Görev bulunamadı");
+                    return ApiResponseDto<TaskItemDto>.ErrorResult("Task not found");
                 }
 
                 var taskDto = MappingProfile.ToTaskItemDto(task);
@@ -39,7 +39,7 @@ namespace ForteProject.Services
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<TaskItemDto>.ErrorResult("Görev alınırken hata oluştu");
+                return ApiResponseDto<TaskItemDto>.ErrorResult("Could not load task");
             }
         }
 
@@ -106,7 +106,7 @@ namespace ForteProject.Services
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<TaskListResponseDto>.ErrorResult("Görevler alınırken hata oluştu");
+                return ApiResponseDto<TaskListResponseDto>.ErrorResult("Could not load tasks");
             }
         }
 
@@ -122,7 +122,7 @@ namespace ForteProject.Services
 
                     if (!categoryExists)
                     {
-                        return ApiResponseDto<TaskItemDto>.ErrorResult("Seçilen kategori bulunamadı veya size ait değil");
+                        return ApiResponseDto<TaskItemDto>.ErrorResult("Selected category not found or access denied");
                     }
                 }
 
@@ -145,12 +145,12 @@ namespace ForteProject.Services
                     .FirstAsync(t => t.Id == task.Id);
 
                 var taskDto = MappingProfile.ToTaskItemDto(createdTask);
-                return ApiResponseDto<TaskItemDto>.SuccessResult(taskDto, "Görev başarıyla oluşturuldu");
+                return ApiResponseDto<TaskItemDto>.SuccessResult(taskDto, "Task created");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<TaskItemDto>.ErrorResult("Görev oluşturulurken hata oluştu");
+                return ApiResponseDto<TaskItemDto>.ErrorResult("Could not create task");
             }
         }
 
@@ -167,7 +167,7 @@ namespace ForteProject.Services
 
                 if (task == null)
                 {
-                    return ApiResponseDto<TaskItemDto>.ErrorResult("Görev bulunamadı");
+                    return ApiResponseDto<TaskItemDto>.ErrorResult("Task not found");
                 }
 
                 // Validate category if provided
@@ -178,7 +178,7 @@ namespace ForteProject.Services
 
                     if (!categoryExists)
                     {
-                        return ApiResponseDto<TaskItemDto>.ErrorResult("Seçilen kategori bulunamadı veya size ait değil");
+                        return ApiResponseDto<TaskItemDto>.ErrorResult("Selected category not found or access denied");
                     }
                 }
 
@@ -201,12 +201,12 @@ namespace ForteProject.Services
                 await _context.SaveChangesAsync();
 
                 var taskDto = MappingProfile.ToTaskItemDto(task);
-                return ApiResponseDto<TaskItemDto>.SuccessResult(taskDto, "Görev başarıyla güncellendi");
+                return ApiResponseDto<TaskItemDto>.SuccessResult(taskDto, "Task updated");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<TaskItemDto>.ErrorResult("Görev güncellenirken hata oluştu");
+                return ApiResponseDto<TaskItemDto>.ErrorResult("Could not update task");
             }
         }
 
@@ -219,18 +219,18 @@ namespace ForteProject.Services
 
                 if (task == null)
                 {
-                    return ApiResponseDto.ErrorResult("Görev bulunamadı");
+                    return ApiResponseDto.ErrorResult("Task not found");
                 }
 
                 _context.TaskItems.Remove(task);
                 await _context.SaveChangesAsync();
 
-                return ApiResponseDto.SuccessResult("Görev başarıyla silindi");
+                return ApiResponseDto.SuccessResult("Task deleted");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto.ErrorResult("Görev silinirken hata oluştu");
+                return ApiResponseDto.ErrorResult("Could not delete task");
             }
         }
 
@@ -248,7 +248,7 @@ namespace ForteProject.Services
 
                 if (task == null)
                 {
-                    return ApiResponseDto<TaskItemDto>.ErrorResult("Görev bulunamadı");
+                    return ApiResponseDto<TaskItemDto>.ErrorResult("Task not found");
                 }
 
                 task.Status = status;
@@ -266,12 +266,12 @@ namespace ForteProject.Services
                 await _context.SaveChangesAsync();
 
                 var taskDto = MappingProfile.ToTaskItemDto(task);
-                return ApiResponseDto<TaskItemDto>.SuccessResult(taskDto, "Görev durumu başarıyla güncellendi");
+                return ApiResponseDto<TaskItemDto>.SuccessResult(taskDto, "Task status updated");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<TaskItemDto>.ErrorResult("Görev durumu güncellenirken hata oluştu");
+                return ApiResponseDto<TaskItemDto>.ErrorResult("Could not update task status");
             }
         }
 
@@ -303,7 +303,7 @@ namespace ForteProject.Services
 
                 if (task == null)
                 {
-                    return ApiResponseDto<TaskItemDto>.ErrorResult("Görev bulunamadı");
+                    return ApiResponseDto<TaskItemDto>.ErrorResult("Task not found");
                 }
 
                 task.Priority = priority;
@@ -312,12 +312,12 @@ namespace ForteProject.Services
                 await _context.SaveChangesAsync();
 
                 var taskDto = MappingProfile.ToTaskItemDto(task);
-                return ApiResponseDto<TaskItemDto>.SuccessResult(taskDto, "Görev önceliği başarıyla güncellendi");
+                return ApiResponseDto<TaskItemDto>.SuccessResult(taskDto, "Task priority updated");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<TaskItemDto>.ErrorResult("Görev önceliği güncellenirken hata oluştu");
+                return ApiResponseDto<TaskItemDto>.ErrorResult("Could not update task priority");
             }
         }
 
@@ -334,22 +334,22 @@ namespace ForteProject.Services
 
                 if (task == null)
                 {
-                    return ApiResponseDto<TaskItemDto>.ErrorResult("Görev bulunamadı");
+                    return ApiResponseDto<TaskItemDto>.ErrorResult("Task not found");
                 }
 
-                // Progress değerini 0-100 aralığında sınırla
+                // Limit progress to the range 0–100
                 task.Progress = Math.Clamp(progress, 0, 100);
                 task.UpdatedAt = DateTime.UtcNow;
 
                 await _context.SaveChangesAsync();
 
                 var taskDto = MappingProfile.ToTaskItemDto(task);
-                return ApiResponseDto<TaskItemDto>.SuccessResult(taskDto, "Görev ilerleme yüzdesi başarıyla güncellendi");
+                return ApiResponseDto<TaskItemDto>.SuccessResult(taskDto, "Task progress updated");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<TaskItemDto>.ErrorResult("Görev ilerleme yüzdesi güncellenirken hata oluştu");
+                return ApiResponseDto<TaskItemDto>.ErrorResult("Could not update task progress");
             }
         }
 
@@ -473,7 +473,7 @@ namespace ForteProject.Services
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<TaskSummaryDto>.ErrorResult("Görev özeti alınırken hata oluştu");
+                return ApiResponseDto<TaskSummaryDto>.ErrorResult("Could not load task summary");
             }
         }
 
@@ -481,21 +481,21 @@ namespace ForteProject.Services
         {
             // Placeholder implementation
             await Task.Delay(1);
-            return ApiResponseDto<object>.SuccessResult(new { Message = "İstatistikler yakında eklenecek" });
+            return ApiResponseDto<object>.SuccessResult(new { Message = "Statistics are not available yet" });
         }
 
         public async Task<ApiResponseDto<object>> GetTaskStatisticsByPriorityAsync(Guid userId)
         {
             // Placeholder implementation
             await Task.Delay(1);
-            return ApiResponseDto<object>.SuccessResult(new { Message = "İstatistikler yakında eklenecek" });
+            return ApiResponseDto<object>.SuccessResult(new { Message = "Statistics are not available yet" });
         }
 
         public async Task<ApiResponseDto<object>> GetTaskStatisticsByCategoryAsync(Guid userId)
         {
             // Placeholder implementation
             await Task.Delay(1);
-            return ApiResponseDto<object>.SuccessResult(new { Message = "İstatistikler yakında eklenecek" });
+            return ApiResponseDto<object>.SuccessResult(new { Message = "Statistics are not available yet" });
         }
 
         // DUE DATE MANAGEMENT
@@ -512,7 +512,7 @@ namespace ForteProject.Services
 
                 if (task == null)
                 {
-                    return ApiResponseDto<TaskItemDto>.ErrorResult("Görev bulunamadı");
+                    return ApiResponseDto<TaskItemDto>.ErrorResult("Task not found");
                 }
 
                 task.DueDate = dueDate;
@@ -521,12 +521,12 @@ namespace ForteProject.Services
                 await _context.SaveChangesAsync();
 
                 var taskDto = MappingProfile.ToTaskItemDto(task);
-                return ApiResponseDto<TaskItemDto>.SuccessResult(taskDto, "Görev bitiş tarihi başarıyla güncellendi");
+                return ApiResponseDto<TaskItemDto>.SuccessResult(taskDto, "Due date updated");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<TaskItemDto>.ErrorResult("Görev bitiş tarihi güncellenirken hata oluştu");
+                return ApiResponseDto<TaskItemDto>.ErrorResult("Could not update due date");
             }
         }
 
@@ -549,32 +549,32 @@ namespace ForteProject.Services
         public async Task<ApiResponseDto> BulkUpdateTaskStatusAsync(List<Guid> taskIds, Status status, Guid userId)
         {
             await Task.Delay(1);
-            return ApiResponseDto.SuccessResult("Bulk operations yakında eklenecek");
+            return ApiResponseDto.SuccessResult("Bulk operations are not available yet");
         }
 
         public async Task<ApiResponseDto> BulkDeleteTasksAsync(List<Guid> taskIds, Guid userId)
         {
             await Task.Delay(1);
-            return ApiResponseDto.SuccessResult("Bulk operations yakında eklenecek");
+            return ApiResponseDto.SuccessResult("Bulk operations are not available yet");
         }
 
         public async Task<ApiResponseDto> BulkUpdateTaskPriorityAsync(List<Guid> taskIds, Priority priority, Guid userId)
         {
             await Task.Delay(1);
-            return ApiResponseDto.SuccessResult("Bulk operations yakında eklenecek");
+            return ApiResponseDto.SuccessResult("Bulk operations are not available yet");
         }
 
         // ATTACHMENT METHODS - Placeholder implementations
         public async Task<ApiResponseDto<TaskAttachmentDto>> AddTaskAttachmentAsync(TaskAttachment attachment, Guid userId)
         {
             await Task.Delay(1);
-            return ApiResponseDto<TaskAttachmentDto>.ErrorResult("Attachment functionality yakında eklenecek");
+            return ApiResponseDto<TaskAttachmentDto>.ErrorResult("Attachments are not available yet");
         }
 
         public async Task<ApiResponseDto<TaskAttachmentListDto>> GetTaskAttachmentsAsync(Guid taskId, Guid userId)
         {
             var owns = await _context.TaskItems.AnyAsync(t => t.Id == taskId && t.UserId == userId);
-            if (!owns) return ApiResponseDto<TaskAttachmentListDto>.ErrorResult("Görev bulunamadı veya size ait değil");
+            if (!owns) return ApiResponseDto<TaskAttachmentListDto>.ErrorResult("Task not found or access denied");
             var attachments = await _context.TaskAttachments
                 .Where(a => a.TaskId == taskId)
                 .OrderByDescending(a => a.UploadedAt)
@@ -600,17 +600,17 @@ namespace ForteProject.Services
             var attachment = await _context.TaskAttachments
                 .Include(a => a.Task)
                 .FirstOrDefaultAsync(a => a.Id == attachmentId && a.Task.UserId == userId);
-            if (attachment == null) return ApiResponseDto.ErrorResult("Dosya bulunamadı veya yetki yok");
+            if (attachment == null) return ApiResponseDto.ErrorResult("File not found or access denied");
             _context.TaskAttachments.Remove(attachment);
             await _context.SaveChangesAsync();
-            return ApiResponseDto.SuccessResult("Dosya silindi");
+            return ApiResponseDto.SuccessResult("File deleted");
         }
 
         // COMMENT METHODS
         public async Task<ApiResponseDto<TaskCommentDto>> AddTaskCommentAsync(Guid taskId, CreateTaskCommentDto commentDto, Guid userId)
         {
             var owns = await _context.TaskItems.AnyAsync(t => t.Id == taskId && t.UserId == userId);
-            if (!owns) return ApiResponseDto<TaskCommentDto>.ErrorResult("Görev bulunamadı veya size ait değil");
+            if (!owns) return ApiResponseDto<TaskCommentDto>.ErrorResult("Task not found or access denied");
             var entity = new TaskComment
             {
                 Id = Guid.NewGuid(), TaskId = taskId, UserId = userId,
@@ -621,13 +621,13 @@ namespace ForteProject.Services
             entity = await _context.TaskComments.Include(c => c.User).FirstAsync(c => c.Id == entity.Id);
             var dto = MappingProfile.ToTaskCommentDto(entity);
             dto.CanEdit = true; dto.CanDelete = true;
-            return ApiResponseDto<TaskCommentDto>.SuccessResult(dto, "Yorum eklendi");
+            return ApiResponseDto<TaskCommentDto>.SuccessResult(dto, "Comment added");
         }
 
         public async Task<ApiResponseDto<List<TaskCommentDto>>> GetTaskCommentsAsync(Guid taskId, Guid userId)
         {
             var owns = await _context.TaskItems.AnyAsync(t => t.Id == taskId && t.UserId == userId);
-            if (!owns) return ApiResponseDto<List<TaskCommentDto>>.ErrorResult("Görev bulunamadı veya size ait değil");
+            if (!owns) return ApiResponseDto<List<TaskCommentDto>>.ErrorResult("Task not found or access denied");
             var comments = await _context.TaskComments
                 .Include(c => c.User)
                 .Where(c => c.TaskId == taskId && c.IsActive)
@@ -646,7 +646,7 @@ namespace ForteProject.Services
         {
             var c = await _context.TaskComments.Include(x => x.User).Include(x => x.Task)
                 .FirstOrDefaultAsync(x => x.Id == commentId && x.Task.UserId == userId && x.IsActive);
-            if (c == null) return ApiResponseDto<TaskCommentDto>.ErrorResult("Yorum bulunamadı");
+            if (c == null) return ApiResponseDto<TaskCommentDto>.ErrorResult("Comment not found");
             var dto = MappingProfile.ToTaskCommentDto(c);
             dto.CanEdit = c.UserId == userId; dto.CanDelete = c.UserId == userId;
             return ApiResponseDto<TaskCommentDto>.SuccessResult(dto);
@@ -657,22 +657,22 @@ namespace ForteProject.Services
             var c = await _context.TaskComments.AsTracking()
                 .Include(x => x.Task).Include(x => x.User)
                 .FirstOrDefaultAsync(x => x.Id == commentId && x.UserId == userId && x.IsActive);
-            if (c == null) return ApiResponseDto<TaskCommentDto>.ErrorResult("Yorum bulunamadı veya yetki yok");
+            if (c == null) return ApiResponseDto<TaskCommentDto>.ErrorResult("Comment not found or access denied");
             c.Comment = commentDto.Comment;
             await _context.SaveChangesAsync();
             var dto = MappingProfile.ToTaskCommentDto(c);
             dto.CanEdit = true; dto.CanDelete = true;
-            return ApiResponseDto<TaskCommentDto>.SuccessResult(dto, "Yorum güncellendi");
+            return ApiResponseDto<TaskCommentDto>.SuccessResult(dto, "Comment updated");
         }
 
         public async Task<ApiResponseDto> DeleteTaskCommentAsync(Guid commentId, Guid userId)
         {
             var c = await _context.TaskComments.AsTracking()
                 .FirstOrDefaultAsync(x => x.Id == commentId && x.UserId == userId && x.IsActive);
-            if (c == null) return ApiResponseDto.ErrorResult("Yorum bulunamadı veya yetki yok");
+            if (c == null) return ApiResponseDto.ErrorResult("Comment not found or access denied");
             c.IsActive = false;
             await _context.SaveChangesAsync();
-            return ApiResponseDto.SuccessResult("Yorum silindi");
+            return ApiResponseDto.SuccessResult("Comment deleted");
         }
 
         // VALIDATION

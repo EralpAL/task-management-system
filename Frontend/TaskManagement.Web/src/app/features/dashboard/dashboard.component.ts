@@ -16,23 +16,23 @@ import { NotificationService } from '../../core/services/notification.service';
   imports: [RouterLink],
   template: `
     <header>
-      <div><small>{{ today }}</small><h1>Genel bakış</h1></div>
+      <div><small>{{ today }}</small><h1>Overview</h1></div>
       <div class="buttons">
-        <button (click)="openCreateCategoryDialog()">+ Kategori</button>
-        <button class="primary" (click)="gotoNewTask()">+ Yeni görev</button>
+        <button (click)="openCreateCategoryDialog()">+ Category</button>
+        <button class="primary" (click)="gotoNewTask()">+ New task</button>
       </div>
     </header>
     @if (loading()) {
-      <section role="status">Görevler yükleniyor…</section>
+      <section role="status">Loading tasks…</section>
     } @else if (failed()) {
-      <section role="alert">Görevler yüklenemedi. <button (click)="loadDashboardData()">Tekrar dene</button></section>
+      <section role="alert">Could not load tasks. <button (click)="loadDashboardData()">Try again</button></section>
     } @else {
       <div class="stats">
         @for (stat of [
-          ['Toplam görev',totalTasks(),'list','#5b55cc'],
-          ['Beklemede',pendingTasks(),'clock','#ba700d'],
-          ['Devam ediyor',inProgressTasks(),'play-circle','#217bc8'],
-          ['Tamamlandı',completedTasks(),'check-circle','#138861']
+          ['Total tasks',totalTasks(),'list','#5b55cc'],
+          ['Pending',pendingTasks(),'clock','#ba700d'],
+          ['In progress',inProgressTasks(),'play-circle','#217bc8'],
+          ['Completed',completedTasks(),'check-circle','#138861']
         ]; track stat[0]) {
           <section>
             <i [class]="'pi pi-' + stat[2]" [style.color]="stat[3]"></i>
@@ -41,15 +41,15 @@ import { NotificationService } from '../../core/services/notification.service';
         }
       </div>
       <section>
-        <div class="heading"><h2>Son eklenen görevler</h2><a routerLink="/tasks">Tümü →</a></div>
+        <div class="heading"><h2>Recent tasks</h2><a routerLink="/tasks">View all →</a></div>
         @for (task of recentTasks(); track task.id) {
           <a class="row" [routerLink]="['/tasks', task.id]">
-            <div><b>{{task.title}}</b><small>{{task.categoryName || 'Kategorisiz'}} · {{getPriorityText(task.priority)}} öncelik</small></div>
+            <div><b>{{task.title}}</b><small>{{task.categoryName || 'Uncategorized'}} · {{getPriorityText(task.priority)}} priority</small></div>
             <span [class.done]="task.status === 2">{{getStatusText(task.status)}}</span>
           </a>
         } @empty {
-          <div class="empty"><i class="pi pi-calendar-plus"></i><h2>Henüz görevin yok</h2>
-            <a routerLink="/tasks/new">İlk görevini oluştur →</a>
+          <div class="empty"><i class="pi pi-calendar-plus"></i><h2>No tasks yet</h2>
+            <a routerLink="/tasks/new">Create your first task →</a>
           </div>
         }
       </section>
@@ -122,17 +122,17 @@ export class DashboardComponent implements OnInit {
       if (!dto) { return; }
       this.categoryService.create(dto).subscribe({
         next: () => {
-          this.notificationService.showSuccess('Kategori oluşturuldu.', 'Tamam', 3000);
+          this.notificationService.showSuccess('Category created.', 'OK', 3000);
           this.gotoCategories();
         },
         error: () => {
-          this.notificationService.showError('Kategori oluşturulamadı.', 'Kapat', 6000);
+          this.notificationService.showError('Could not create category.', 'Close', 6000);
         }
       });
     });
   }
 
-  readonly today = new Date().toLocaleDateString('tr-TR', {weekday:'long', day:'numeric', month:'long'});
+  readonly today = new Date().toLocaleDateString('en-US', {weekday:'long', day:'numeric', month:'long'});
   readonly loading = signal(true);
   readonly failed = signal(false);
 
@@ -160,12 +160,12 @@ export class DashboardComponent implements OnInit {
 
   protected   getStatusText(status: TaskStatus): string {
     const statusMap = {
-      [TaskStatus.Pending]: 'Beklemede',
-      [TaskStatus.InProgress]: 'Devam Ediyor',
-      [TaskStatus.Completed]: 'Tamamlandı',
-      [TaskStatus.Canceled]: 'İptal Edildi'
+      [TaskStatus.Pending]: 'Pending',
+      [TaskStatus.InProgress]: 'In progress',
+      [TaskStatus.Completed]: 'Completed',
+      [TaskStatus.Canceled]: 'Canceled'
     };
-    return statusMap[status] || 'Bilinmeyen';
+    return statusMap[status] || 'Unknown';
   }
 
   getPriorityClass(priority: Priority): string {
@@ -181,13 +181,13 @@ export class DashboardComponent implements OnInit {
 
   getPriorityText(priority: Priority): string {
     const texts = {
-      [Priority.Low]: 'Düşük',
+      [Priority.Low]: 'Low',
       [Priority.Normal]: 'Normal',
-      [Priority.High]: 'Yüksek',
-      [Priority.Urgent]: 'Acil',
-      [Priority.Critical]: 'Kritik'
+      [Priority.High]: 'High',
+      [Priority.Urgent]: 'Urgent',
+      [Priority.Critical]: 'Critical'
     };
-    return texts[priority] || 'Orta';
+    return texts[priority] || 'Medium';
   }
 
   getStatusClass(status: TaskStatus): string {

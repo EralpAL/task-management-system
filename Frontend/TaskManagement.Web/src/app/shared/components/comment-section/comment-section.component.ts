@@ -41,7 +41,7 @@ export interface Comment {
   template: `
     <div class="comment-section">
       <div class="section-header">
-        <h3>Yorumlar ({{ comments.length }})</h3>
+        <h3>Comments ({{ comments.length }})</h3>
       </div>
 
       <!-- Add Comment Form -->
@@ -53,11 +53,11 @@ export interface Comment {
                 <mat-icon class="avatar-icon">account_circle</mat-icon>
               </div>
               <mat-form-field appearance="outline" class="comment-input">
-                <mat-label>Yorum yazın...</mat-label>
+                <mat-label>Write a comment…</mat-label>
                 <textarea 
                   matInput 
                   formControlName="content"
-                  placeholder="Yorumunuzu buraya yazın"
+                  placeholder="Write a comment…"
                   rows="3"
                   [class.focused]="isCommentFocused()"
                   (focus)="setCommentFocused(true)"
@@ -73,7 +73,7 @@ export interface Comment {
                   type="button" 
                   (click)="cancelComment()"
                 >
-                  İptal
+                  Cancel
                 </button>
                 <button 
                   mat-raised-button 
@@ -84,12 +84,12 @@ export interface Comment {
                   @if (isSubmitting()) {
                     <ng-container>
                       <mat-icon>hourglass_empty</mat-icon>
-                      Gönderiliyor...
+                      Sending…
                     </ng-container>
                   } @else {
                     <ng-container>
                       <mat-icon>send</mat-icon>
-                      Yorum Ekle
+                      Add comment
                     </ng-container>
                   }
                 </button>
@@ -103,7 +103,7 @@ export interface Comment {
       @if (comments.length === 0) {
         <div class="no-comments">
           <mat-icon class="no-comments-icon">chat_bubble_outline</mat-icon>
-          <p>Henüz yorum yok. İlk yorumu siz yazın!</p>
+          <p>No comments yet. Start the conversation.</p>
         </div>
       } @else {
         <div class="comments-list">
@@ -124,7 +124,7 @@ export interface Comment {
                       <span class="comment-date">
                         {{ comment.createdAt | date:'dd MMM yyyy, HH:mm' }}
                         @if (comment.edited) {
-                          <span class="edited-label">(düzenlendi)</span>
+                          <span class="edited-label">(edited)</span>
                         }
                       </span>
                     </div>
@@ -141,11 +141,11 @@ export interface Comment {
                   <mat-menu #commentMenu="matMenu">
                     <button mat-menu-item (click)="editComment(comment)">
                       <mat-icon>edit</mat-icon>
-                      Düzenle
+                      Edit
                     </button>
                     <button mat-menu-item (click)="deleteComment(comment)" class="delete-action">
                       <mat-icon>delete</mat-icon>
-                      Sil
+                      Delete
                     </button>
                   </mat-menu>
                 </div>
@@ -160,9 +160,9 @@ export interface Comment {
                       ></textarea>
                     </mat-form-field>
                     <div class="edit-actions">
-                      <button mat-button type="button" (click)="cancelEdit()">İptal</button>
+                      <button mat-button type="button" (click)="cancelEdit()">Cancel</button>
                       <button mat-raised-button color="primary" type="submit" [disabled]="editForm.invalid">
-                        Kaydet
+                        Save
                       </button>
                     </div>
                   </form>
@@ -481,7 +481,7 @@ export class CommentSectionComponent {
   }
 
   deleteComment(comment: Comment): void {
-    if (confirm(`"${comment.author.name}" kullanıcısının yorumunu silmek istediğinizden emin misiniz?`)) {
+    if (confirm(`Delete the comment by ${comment.author.name}?`)) {
       this.commentDeleted.emit(comment.id);
     }
   }

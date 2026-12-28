@@ -26,66 +26,66 @@ import { RegisterDto } from '../../core/models/user.models';
   template: `
     <div class="register-container">
       <mat-card>
-        <mat-card-title>Kayıt Ol</mat-card-title>
+        <mat-card-title>Create account</mat-card-title>
         <mat-card-content>
           <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
             <mat-form-field appearance="outline" class="w-100">
-              <mat-label>Kullanıcı Adı</mat-label>
+              <mat-label>Username</mat-label>
               <input matInput formControlName="username" type="text" required />
               @if (form.get('username')?.hasError('required')) {
-                <mat-error>Kullanıcı adı gereklidir</mat-error>
+                <mat-error>Username is required</mat-error>
               }
               @if (form.get('username')?.hasError('minlength')) {
-                <mat-error>Kullanıcı adı en az 3 karakter olmalıdır</mat-error>
+                <mat-error>Use at least 3 characters</mat-error>
               }
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="w-100">
-              <mat-label>Ad</mat-label>
+              <mat-label>First name</mat-label>
               <input matInput formControlName="firstName" type="text" required />
               @if (form.get('firstName')?.hasError('required')) {
-                <mat-error>Ad gereklidir</mat-error>
+                <mat-error>First name is required</mat-error>
               }
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="w-100">
-              <mat-label>Soyad</mat-label>
+              <mat-label>Last name</mat-label>
               <input matInput formControlName="lastName" type="text" required />
               @if (form.get('lastName')?.hasError('required')) {
-                <mat-error>Soyad gereklidir</mat-error>
+                <mat-error>Last name is required</mat-error>
               }
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="w-100">
-              <mat-label>E-posta</mat-label>
+              <mat-label>Email</mat-label>
               <input matInput formControlName="email" type="email" required />
               @if (form.get('email')?.hasError('required')) {
-                <mat-error>E-posta gereklidir</mat-error>
+                <mat-error>Email is required</mat-error>
               }
               @if (form.get('email')?.hasError('email')) {
-                <mat-error>Geçerli bir e-posta adresi giriniz</mat-error>
+                <mat-error>Enter a valid email address</mat-error>
               }
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="w-100">
-              <mat-label>Şifre</mat-label>
+              <mat-label>Password</mat-label>
               <input matInput formControlName="password" type="password" required />
               @if (form.get('password')?.hasError('required')) {
-                <mat-error>Şifre gereklidir</mat-error>
+                <mat-error>Password is required</mat-error>
               }
               @if (form.get('password')?.hasError('minlength')) {
-                <mat-error>Şifre en az 6 karakter olmalıdır</mat-error>
+                <mat-error>Use at least 6 characters</mat-error>
               }
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="w-100">
-              <mat-label>Şifre Tekrar</mat-label>
+              <mat-label>Confirm password</mat-label>
               <input matInput formControlName="confirmPassword" type="password" required />
               @if (form.get('confirmPassword')?.hasError('required')) {
-                <mat-error>Şifre tekrarı gereklidir</mat-error>
+                <mat-error>Please confirm your password</mat-error>
               }
               @if (form.hasError('passwordMismatch') && form.controls.confirmPassword.touched) {
-                <mat-hint style="color:#d24452">Şifreler eşleşmiyor</mat-hint>
+                <mat-hint style="color:#d24452">Passwords do not match</mat-hint>
               }
             </mat-form-field>
 
@@ -101,9 +101,9 @@ import { RegisterDto } from '../../core/models/user.models';
                 [disabled]="form.invalid || loading()"
               >
                 @if (loading()) {
-                  Kayıt Oluşturuluyor...
+                  Creating account…
                 } @else {
-                  Kayıt Ol
+                  Create account
                 }
               </button>
               
@@ -113,7 +113,7 @@ import { RegisterDto } from '../../core/models/user.models';
                 (click)="goToLogin()"
                 [disabled]="loading()"
               >
-                Zaten hesabım var
+                I already have an account
               </button>
             </div>
           </form>
@@ -208,16 +208,16 @@ export class RegisterComponent {
     this.authService.register(registerDto).subscribe({
       next: (response) => {
         this.notificationService.showSuccess(
-          'Hesabınız başarıyla oluşturuldu! Şimdi giriş yapabilirsiniz.',
-          'Tamam',
+          'Account created! You can now sign in.',
+          'OK',
           4000
         );
         
-        // Kayıt başarılı, login sayfasına yönlendir
+        // Return to sign-in after registration
         this.router.navigateByUrl('/login');
       },
       error: (error) => {
-        const errorMessage = error?.error?.message || 'Kayıt işlemi sırasında bir hata oluştu.';
+        const errorMessage = error?.error?.message || 'Could not create your account.';
         this.error.set(errorMessage);
         this.loading.set(false);
       },

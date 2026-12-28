@@ -19,7 +19,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Görev yorumlarını listeleme
+        /// List task comments
         /// </summary>
         [HttpGet]
         public async Task<ActionResult<ApiResponseDto<List<TaskCommentDto>>>> GetComments(Guid taskId)
@@ -27,14 +27,14 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<List<TaskCommentDto>>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<List<TaskCommentDto>>.ErrorResult("Invalid token"));
             }
 
             // Validate task exists and belongs to user
             var taskExists = await _taskService.UserOwnsTaskAsync(taskId, userId.Value);
             if (!taskExists)
             {
-                return NotFound(ApiResponseDto<List<TaskCommentDto>>.ErrorResult("Görev bulunamadı veya size ait değil"));
+                return NotFound(ApiResponseDto<List<TaskCommentDto>>.ErrorResult("Task not found or access denied"));
             }
 
             var result = await _taskService.GetTaskCommentsAsync(taskId, userId.Value);
@@ -48,7 +48,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Yeni yorum ekleme
+        /// Add a comment
         /// </summary>
         [HttpPost]
         public async Task<ActionResult<ApiResponseDto<TaskCommentDto>>> CreateComment(Guid taskId, [FromBody] CreateTaskCommentDto commentDto)
@@ -56,14 +56,14 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskCommentDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskCommentDto>.ErrorResult("Invalid token"));
             }
 
             // Validate task exists and belongs to user
             var taskExists = await _taskService.UserOwnsTaskAsync(taskId, userId.Value);
             if (!taskExists)
             {
-                return NotFound(ApiResponseDto<TaskCommentDto>.ErrorResult("Görev bulunamadı veya size ait değil"));
+                return NotFound(ApiResponseDto<TaskCommentDto>.ErrorResult("Task not found or access denied"));
             }
 
             if (!ModelState.IsValid)
@@ -87,7 +87,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Yorum detayı
+        /// Get a comment
         /// </summary>
         [HttpGet("{commentId}")]
         public async Task<ActionResult<ApiResponseDto<TaskCommentDto>>> GetComment(Guid taskId, Guid commentId)
@@ -95,14 +95,14 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskCommentDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskCommentDto>.ErrorResult("Invalid token"));
             }
 
             // Validate task exists and belongs to user
             var taskExists = await _taskService.UserOwnsTaskAsync(taskId, userId.Value);
             if (!taskExists)
             {
-                return NotFound(ApiResponseDto<TaskCommentDto>.ErrorResult("Görev bulunamadı veya size ait değil"));
+                return NotFound(ApiResponseDto<TaskCommentDto>.ErrorResult("Task not found or access denied"));
             }
 
             var result = await _taskService.GetTaskCommentAsync(commentId, userId.Value);
@@ -116,7 +116,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Yorum güncelleme
+        /// Update a comment
         /// </summary>
         [HttpPut("{commentId}")]
         public async Task<ActionResult<ApiResponseDto<TaskCommentDto>>> UpdateComment(Guid taskId, Guid commentId, [FromBody] UpdateTaskCommentDto commentDto)
@@ -124,14 +124,14 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskCommentDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskCommentDto>.ErrorResult("Invalid token"));
             }
 
             // Validate task exists and belongs to user
             var taskExists = await _taskService.UserOwnsTaskAsync(taskId, userId.Value);
             if (!taskExists)
             {
-                return NotFound(ApiResponseDto<TaskCommentDto>.ErrorResult("Görev bulunamadı veya size ait değil"));
+                return NotFound(ApiResponseDto<TaskCommentDto>.ErrorResult("Task not found or access denied"));
             }
 
             if (!ModelState.IsValid)
@@ -155,7 +155,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Yorum silme
+        /// Delete a comment
         /// </summary>
         [HttpDelete("{commentId}")]
         public async Task<ActionResult<ApiResponseDto>> DeleteComment(Guid taskId, Guid commentId)
@@ -163,14 +163,14 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto.ErrorResult("Invalid token"));
             }
 
             // Validate task exists and belongs to user
             var taskExists = await _taskService.UserOwnsTaskAsync(taskId, userId.Value);
             if (!taskExists)
             {
-                return NotFound(ApiResponseDto.ErrorResult("Görev bulunamadı veya size ait değil"));
+                return NotFound(ApiResponseDto.ErrorResult("Task not found or access denied"));
             }
 
             var result = await _taskService.DeleteTaskCommentAsync(commentId, userId.Value);
@@ -184,7 +184,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// JWT token'dan kullanıcı ID'si alma
+        /// Read the user ID from the JWT
         /// </summary>
         private Guid? GetCurrentUserId()
         {

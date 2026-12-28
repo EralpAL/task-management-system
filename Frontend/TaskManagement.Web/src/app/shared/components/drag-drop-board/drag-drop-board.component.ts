@@ -53,7 +53,7 @@ interface Column {
                 @if (column.tasks.length === 0) {
                   <div class="empty-column">
                     <mat-icon>add_circle_outline</mat-icon>
-                    <p>Görev sürükleyin</p>
+                    <p>Drop a task here</p>
                   </div>
                 } @else {
                   @for (task of column.tasks; track task.id) {
@@ -246,28 +246,28 @@ export class DragDropBoardComponent {
   protected readonly columns = signal<Column[]>([
     {
       status: TaskStatus.Pending,
-      title: 'Yapılacak',
+      title: 'To do',
       icon: 'radio_button_unchecked',
       color: '#1976d2',
       tasks: []
     },
     {
       status: TaskStatus.InProgress,
-      title: 'Devam Ediyor',
+      title: 'In progress',
       icon: 'hourglass_empty',
       color: '#7b1fa2',
       tasks: []
     },
     {
       status: TaskStatus.Completed,
-      title: 'Tamamlandı',
+      title: 'Completed',
       icon: 'task_alt',
       color: '#388e3c',
       tasks: []
     },
     {
       status: TaskStatus.Canceled,
-      title: 'İptal Edildi',
+      title: 'Canceled',
       icon: 'cancel',
       color: '#f44336',
       tasks: []

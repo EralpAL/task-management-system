@@ -8,7 +8,7 @@ using ForteProject.Middleware;
 using Serilog;
 using Serilog.Events;
 
-// Serilog konfigürasyonu
+// Configure Serilog
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
     .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
@@ -24,7 +24,7 @@ Log.Logger = new LoggerConfiguration()
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Serilog'u host'a ekle
+// Register Serilog with the host
 builder.Host.UseSerilog();
 
 // Add services to the container.
@@ -71,11 +71,11 @@ builder.Services.AddSwaggerGen(c =>
     c.SwaggerDoc("v1", new() { 
         Title = "ForteProject API", 
         Version = "v1",
-        Description = "Kişisel Görev Yönetim Sistemi API",
+        Description = "Personal task management API",
         Contact = new() { Name = "ForteProject Team" }
     });
     
-    // JWT Authentication için Swagger konfigürasyonu
+    // Configure JWT authentication in Swagger
     c.AddSecurityDefinition("Bearer", new()
     {
         Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\"",
@@ -85,7 +85,7 @@ builder.Services.AddSwaggerGen(c =>
         Scheme = "Bearer"
     });
     
-    // Sadece [Authorize] olan endpoint'lere security ekle
+    // Add security requirements only to protected endpoints
     c.OperationFilter<ForteProject.Swagger.AuthorizeOperationFilter>();
 });
 
@@ -156,7 +156,7 @@ builder.Services.AddCors(options =>
 {
     if (builder.Environment.IsDevelopment())
     {
-        // Development ortamında tüm origin'lere izin ver
+        // Allow all origins in development
         options.AddPolicy("DefaultCors", policy =>
         {
             policy.AllowAnyOrigin()
@@ -166,7 +166,7 @@ builder.Services.AddCors(options =>
     }
     else
     {
-        // Production ortamında sadece belirtilen origin'lere izin ver
+        // Use the configured origins in production
         var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? Array.Empty<string>();
         options.AddPolicy("DefaultCors", policy =>
         {
@@ -191,7 +191,7 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-// Global exception handling (en üstte olmalı)
+// Handle exceptions before other middleware runs
 app.UseMiddleware<GlobalExceptionHandlingMiddleware>();
 
 // HTTP logging
@@ -203,7 +203,7 @@ app.UseResponseCompression();
 // Response caching
 app.UseResponseCaching();
 
-// HTTPS yönlendirme ve HSTS sadece Production'da aktif
+// Enable HTTPS redirection and HSTS outside development
 if (!app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();

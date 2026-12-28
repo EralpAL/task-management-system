@@ -1,153 +1,48 @@
-# 🧪 Frontend Test Checklist
+# Frontend test checklist
 
-## 📋 Temel Özellikler
+Use a development account and a running API with PostgreSQL. Check that the interface and system messages are in English throughout.
 
-### Dashboard
-- [ ] İstatistik kartları görüntüleniyor
-- [ ] Hızlı işlem butonları çalışıyor
-- [ ] Son görevler listesi görüntüleniyor
-- [ ] Misafir kullanıcılar için giriş/kayıt butonları
+## Account and navigation
 
-### Navigation
-- [ ] Logo ve brand görüntüleniyor
-- [ ] Menü linkleri çalışıyor
-- [ ] Theme toggle çalışıyor (3 mod)
-- [ ] User menu açılıyor
-- [ ] Responsive menü (mobile)
+- [ ] Open a protected route while signed out and verify the sign-in redirect.
+- [ ] Create an account and check the password mismatch message.
+- [ ] Sign in, open Overview, Tasks, and Categories, then sign out.
+- [ ] Check the logo, navigation links, theme switch, and mobile layout.
+- [ ] Compare the overview totals and recent tasks with the task list.
+- [ ] Test the empty state, quick actions, loading indicator, and retry button.
 
-## 🎯 Task Management
+## Tasks
 
-### Task List
-- [ ] Görevler grid view'da listeleniyor
-- [ ] Kanban board view'a geçiş yapılabiliyor
-- [ ] Filtreleme çalışıyor:
-  - [ ] Arama (başlık/açıklama)
-  - [ ] Durum filtresi
-  - [ ] Öncelik filtresi
-  - [ ] Sıralama seçenekleri
-- [ ] Pagination çalışıyor
-- [ ] Yeni görev butonu çalışıyor
+- [ ] Create, edit, and delete a task. Reload after each change.
+- [ ] Check title and description searches, all status filters including Pending, priority filters, and sort order.
+- [ ] Check the priority colors, status badges, category labels, and progress controls.
+- [ ] Check overdue, due today, tomorrow, and upcoming dates.
+- [ ] Move a task across the four Kanban columns. Confirm the new status after reloading.
+- [ ] Check drag feedback, empty columns, and the message shown if saving fails.
+- [ ] Check page numbers, first and last pages, previous and next buttons, page size, and total count.
 
-### Task Card
-- [ ] Priority renk kodlaması görünüyor
-- [ ] Status chip'leri doğru renklerde
-- [ ] Due date warnings çalışıyor:
-  - [ ] Gecikmiş (kırmızı)
-  - [ ] Bugün (mavi)
-  - [ ] Yaklaşan (turuncu)
-- [ ] Progress bar görüntüleniyor
-- [ ] Category chip görüntüleniyor
-- [ ] Action menü çalışıyor
+## Attachments and comments
 
-### Kanban Board
-- [ ] 4 kolon görüntüleniyor (Todo, InProgress, Done, Archived)
-- [ ] Drag & drop çalışıyor
-- [ ] Görev durumu değişiyor
-- [ ] Bildirim mesajı görüntüleniyor
-- [ ] Boş kolonlar için placeholder
+- [ ] Check drag and drop, file selection, upload progress, and removal.
+- [ ] Check errors for unsupported types and oversized files.
+- [ ] Add, edit, and delete comments. Check author names, avatars, and timestamps.
 
-## 🎨 UI/UX Özellikleri
+## Appearance and accessibility
 
-### Theme System
-- [ ] Light theme doğru renklerde
-- [ ] Dark theme doğru renklerde
-- [ ] Auto theme sistem temasını takip ediyor
-- [ ] Theme değişimi smooth
-- [ ] Tüm component'ler theme'e uyumlu
+- [ ] Switch between light and dark themes and reload to check the saved preference.
+- [ ] Check contrast, keyboard focus, hover feedback, transitions, and loading animations.
+- [ ] Check layouts on phones and desktops, including forms, navigation, and the task grid.
+- [ ] Check touch feedback, dragging, scrolling, zoom, readable text, and accessible form labels.
+- [ ] Aim for touch targets at least 44 pixels wide and tall.
 
-### Responsive Design
-- [ ] Mobile'da navigation collapse oluyor
-- [ ] Grid layout responsive
-- [ ] Form'lar mobile'da düzgün
-- [ ] Touch gestures çalışıyor
+## Reliability and performance
 
-### Animations
-- [ ] Hover effects çalışıyor
-- [ ] Loading animations
-- [ ] Page transitions
-- [ ] Drag & drop visual feedback
+- [ ] Check network failures, form validation, and recovery after errors.
+- [ ] Check whether filters and pagination persist when navigating back.
+- [ ] Check lazy loading, smooth scrolling, and stable memory use.
+- [ ] Test current Chrome, Firefox, Safari, and Edge releases.
+- [ ] Record page load time, first paint, largest contentful paint, input responsiveness, and layout shifts.
 
-## 📁 Component'ler
+## Bug reports
 
-### File Upload
-- [ ] Drag & drop area çalışıyor
-- [ ] File selection çalışıyor
-- [ ] Progress bar görüntüleniyor
-- [ ] File type validation
-- [ ] File size validation
-- [ ] File removal çalışıyor
-
-### Comment Section
-- [ ] Yorum ekleme formu çalışıyor
-- [ ] Yorum listesi görüntüleniyor
-- [ ] Yorum düzenleme çalışıyor
-- [ ] Yorum silme çalışıyor
-- [ ] Avatar'lar görüntüleniyor
-
-### Pagination
-- [ ] Sayfa numaraları görüntüleniyor
-- [ ] İlk/Son sayfa butonları
-- [ ] Önceki/Sonraki butonları
-- [ ] Sayfa boyutu değiştirme
-- [ ] Toplam item sayısı gösterimi
-
-## 🔧 Technical Features
-
-### Performance
-- [ ] Sayfa yükleme hızı (<3s)
-- [ ] Component lazy loading
-- [ ] Smooth scrolling
-- [ ] Memory usage stabil
-
-### Storage
-- [ ] Theme tercihi kaydediliyor
-- [ ] Filter ayarları hatırlanıyor
-- [ ] Pagination ayarları korunuyor
-
-### Error Handling
-- [ ] Network hataları yakalanıyor
-- [ ] Form validation çalışıyor
-- [ ] User-friendly error messages
-- [ ] Loading states
-
-## 📱 Mobile Specific
-
-### Touch Interactions
-- [ ] Tap gestures çalışıyor
-- [ ] Swipe gestures (varsa)
-- [ ] Pinch to zoom disabled (uygun yerlerde)
-- [ ] Touch feedback
-
-### Mobile Layout
-- [ ] Content viewport'a sığıyor
-- [ ] Font boyutları okunabilir
-- [ ] Button'lar touch-friendly (min 44px)
-- [ ] Form field'lar erişilebilir
-
-## 🌐 Browser Compatibility
-
-Test edilecek tarayıcılar:
-- [ ] Chrome (latest)
-- [ ] Firefox (latest)
-- [ ] Safari (latest)
-- [ ] Edge (latest)
-
-## 🚀 Performance Metrics
-
-Hedef değerler:
-- [ ] First Paint < 1.5s
-- [ ] Largest Contentful Paint < 2.5s
-- [ ] First Input Delay < 100ms
-- [ ] Cumulative Layout Shift < 0.1
-
----
-
-## 🐛 Bug Reporting
-
-Hata bulduğunuzda kaydedin:
-- Tarayıcı ve versiyon
-- Cihaz tipi (mobile/desktop)
-- Adım adım tekrarlama
-- Beklenen vs gerçekleşen davranış
-- Screenshot (varsa)
-
+Include the browser version, device, steps to reproduce, expected behavior, actual behavior, and a screenshot when useful.

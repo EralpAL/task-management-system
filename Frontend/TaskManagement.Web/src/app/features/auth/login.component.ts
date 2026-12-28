@@ -18,29 +18,29 @@ import { LoginDto } from '../../core/models/user.models';
   template: `
     <div class="login-wrapper">
       <section>
-        <span class="eyebrow">FORTE / GÖREV YÖNETİMİ</span>
-        <h1>Bugün neyi<br><em>tamamlayacaksın?</em></h1>
-        <p>Görevlerini planla, önceliklerini belirle ve ilerlemeni tek yerde takip et.</p>
+        <span class="eyebrow">FORTE / TASK MANAGEMENT</span>
+        <h1>What will you<br><em>finish today?</em></h1>
+        <p>Plan your tasks, set priorities, and track progress in one place.</p>
         <div class="preview" aria-hidden="true">
-          <div><i class="pi pi-check-circle"></i> Haftayı planla <span>✓</span></div>
-          <div><i class="pi pi-clock"></i> Sunumu hazırla <b></b></div>
-          <div><i class="pi pi-circle"></i> Ekip notlarını paylaş</div>
+          <div><i class="pi pi-check-circle"></i> Plan the week <span>✓</span></div>
+          <div><i class="pi pi-clock"></i> Prepare the presentation <b></b></div>
+          <div><i class="pi pi-circle"></i> Share team notes</div>
         </div>
       </section>
       <mat-card class="login-card">
-        <mat-card-title class="login-title">Tekrar hoş geldin</mat-card-title>
-        <p>Devam etmek için giriş yap.</p>
+        <mat-card-title class="login-title">Welcome back</mat-card-title>
+        <p>Sign in to continue.</p>
         <mat-card-content>
           <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="login-form">
             <mat-form-field appearance="outline" class="w-100">
-              <mat-label>Kullanıcı Adı veya E-posta</mat-label>
+              <mat-label>Username or email</mat-label>
               <input matInput formControlName="usernameOrEmail" type="text" autocomplete="username" required />
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="w-100">
-              <mat-label>Şifre</mat-label>
+              <mat-label>Password</mat-label>
               <input matInput [type]="passwordVisible() ? 'text' : 'password'" formControlName="password" autocomplete="current-password" required />
-              <button mat-icon-button matSuffix type="button" (click)="togglePassword()" [attr.aria-label]="passwordVisible() ? 'Şifreyi gizle' : 'Şifreyi göster'" [disabled]="loading()">
+              <button mat-icon-button matSuffix type="button" (click)="togglePassword()" [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'" [disabled]="loading()">
                 <mat-icon>{{ passwordVisible() ? 'visibility_off' : 'visibility' }}</mat-icon>
               </button>
             </mat-form-field>
@@ -51,7 +51,7 @@ import { LoginDto } from '../../core/models/user.models';
               } @else {
                 <mat-icon>login</mat-icon>
               }
-              <span>{{ loading() ? 'Giriş yapılıyor...' : 'Giriş Yap' }}</span>
+              <span>{{ loading() ? 'Signing in…' : 'Sign in' }}</span>
             </button>
 
             @if (error()) {
@@ -61,7 +61,7 @@ import { LoginDto } from '../../core/models/user.models';
               </div>
             }
           </form>
-          <footer>Hesabın yok mu? <a routerLink="/register">Hesap oluştur</a></footer>
+          <footer>New to Forte? <a routerLink="/register">Create account</a></footer>
         </mat-card-content>
       </mat-card>
     </div>
@@ -123,8 +123,8 @@ export class LoginComponent {
       next: (response) => {
         this.loading.set(false);
         this.notificationService.showSuccess(
-          'Başarıyla giriş yaptınız!',
-          'Tamam',
+          'Signed in successfully!',
+          'OK',
           3000
         );
         this.router.navigate(['/dashboard']);
@@ -133,7 +133,7 @@ export class LoginComponent {
         this.loading.set(false);
         const errorMessage = error?.error?.message || 
                            error?.error?.title || 
-                           'Giriş yapılırken bir hata oluştu. Lütfen bilgilerinizi kontrol edin.';
+                           'Unable to sign in. Check your credentials and try again.';
         this.error.set(errorMessage);
         console.error('Login error:', error);
       }

@@ -15,26 +15,26 @@ namespace ForteProject.Dtos
 
     public class CreateCategoryDto
     {
-        [Required(ErrorMessage = "Kategori adı zorunludur")]
-        [StringLength(100, ErrorMessage = "Kategori adı en fazla 100 karakter olabilir")]
+        [Required(ErrorMessage = "Category name is required")]
+        [StringLength(100, ErrorMessage = "Category name cannot exceed 100 characters")]
         public string Name { get; set; } = string.Empty;
 
-        [StringLength(500, ErrorMessage = "Açıklama en fazla 500 karakter olabilir")]
+        [StringLength(500, ErrorMessage = "Description cannot exceed 500 characters")]
         public string? Description { get; set; }
 
-        [RegularExpression(@"^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$", ErrorMessage = "Geçerli bir hex renk kodu giriniz (örn: #FF0000)")]
+        [RegularExpression(@"^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$", ErrorMessage = "Enter a valid hex color (e.g. #FF0000)")]
         public string Color { get; set; } = "#007bff";
     }
 
     public class UpdateCategoryDto
     {
-        [StringLength(100, ErrorMessage = "Kategori adı en fazla 100 karakter olabilir")]
+        [StringLength(100, ErrorMessage = "Category name cannot exceed 100 characters")]
         public string? Name { get; set; }
 
-        [StringLength(500, ErrorMessage = "Açıklama en fazla 500 karakter olabilir")]
+        [StringLength(500, ErrorMessage = "Description cannot exceed 500 characters")]
         public string? Description { get; set; }
 
-        [RegularExpression(@"^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$", ErrorMessage = "Geçerli bir hex renk kodu giriniz (örn: #FF0000)")]
+        [RegularExpression(@"^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$", ErrorMessage = "Enter a valid hex color (e.g. #FF0000)")]
         public string? Color { get; set; }
     }
 
@@ -42,4 +42,4 @@ namespace ForteProject.Dtos
     {
         public List<TaskItemDto> Tasks { get; set; } = new();
     }
-} 
+}

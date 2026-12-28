@@ -15,28 +15,28 @@ import { FormsModule } from '@angular/forms';
     <div class="category-create-dialog">
       <div class="dialog-header">
         <mat-icon class="dialog-icon">category</mat-icon>
-        <h2 mat-dialog-title>Yeni Kategori</h2>
+        <h2 mat-dialog-title>New category</h2>
       </div>
 
       <div mat-dialog-content class="dialog-content">
         <form (ngSubmit)="onCreate()">
           <mat-form-field appearance="fill" class="full-width">
-            <mat-label>Kategori Adı</mat-label>
-            <input matInput [(ngModel)]="name" name="name" placeholder="Örn: Tasarım">
+            <mat-label>Category name</mat-label>
+            <input matInput [(ngModel)]="name" name="name" placeholder="e.g. Design">
           </mat-form-field>
 
 
 
           <mat-form-field appearance="fill" class="full-width">
-            <mat-label>Açıklama (opsiyonel)</mat-label>
+            <mat-label>Description (optional)</mat-label>
             <textarea matInput rows="3" [(ngModel)]="description" name="description"></textarea>
           </mat-form-field>
         </form>
       </div>
 
       <div mat-dialog-actions class="dialog-actions">
-        <button mat-button type="button" (click)="onCancel()">İptal</button>
-        <button mat-raised-button color="primary" type="button" (click)="onCreate()" [disabled]="!canCreate()">Oluştur</button>
+        <button mat-button type="button" (click)="onCancel()">Cancel</button>
+        <button mat-raised-button color="primary" type="button" (click)="onCreate()" [disabled]="!canCreate()">Create</button>
       </div>
     </div>
   `,

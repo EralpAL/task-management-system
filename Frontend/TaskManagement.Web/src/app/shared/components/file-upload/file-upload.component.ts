@@ -39,10 +39,10 @@ export interface FileAttachment {
         <div class="upload-content">
           <mat-icon class="upload-icon">cloud_upload</mat-icon>
           <p class="upload-text">
-            Dosyaları buraya sürükleyin veya <strong>tıklayın</strong>
+            Drop files here or <strong>browse</strong>
           </p>
           <p class="upload-hint">
-            Maksimum {{ maxSizeMB }}MB, {{ allowedTypes.join(', ') }} formatları desteklenir
+            Up to {{ maxSizeMB }} MB · {{ allowedTypes.join(', ') }}
           </p>
         </div>
         
@@ -58,7 +58,7 @@ export interface FileAttachment {
 
       @if (attachments().length > 0) {
         <div class="attachments-list">
-          <h4>Eklenen Dosyalar ({{ attachments().length }})</h4>
+          <h4>Attachments ({{ attachments().length }})</h4>
           
           @for (file of attachments(); track file.id) {
             <mat-card class="attachment-card" [class.uploading]="file.uploading">
@@ -84,13 +84,13 @@ export interface FileAttachment {
                       @if (file.url) {
                         <button mat-icon-button 
                                 (click)="downloadFile(file)"
-                                matTooltip="İndir">
+                                matTooltip="Download">
                           <mat-icon>download</mat-icon>
                         </button>
                       }
                       <button mat-icon-button 
                               (click)="removeFile(file)"
-                              matTooltip="Kaldır"
+                              matTooltip="Remove"
                               class="delete-button">
                         <mat-icon>delete</mat-icon>
                       </button>
@@ -409,14 +409,14 @@ export class FileUploadComponent {
   private validateFile(file: File): boolean {
     // Check file size
     if (file.size > this.maxSizeMB * 1024 * 1024) {
-      this.uploadError.set(`Dosya boyutu ${this.maxSizeMB}MB'dan büyük olamaz: ${file.name}`);
+      this.uploadError.set(`${file.name} exceeds the ${this.maxSizeMB} MB limit.`);
       return false;
     }
 
     // Check file type
     const extension = '.' + file.name.split('.').pop()?.toLowerCase();
     if (!this.allowedTypes.includes(extension)) {
-      this.uploadError.set(`Desteklenmeyen dosya türü: ${file.name}`);
+      this.uploadError.set(`Unsupported file type: ${file.name}`);
       return false;
     }
 

@@ -45,7 +45,7 @@ import { Category } from '../../core/models/category.models';
     <div class="task-list-container">
       <div class="task-list-header">
         <div class="header-content">
-          <h1>Görevler</h1>
+          <h1>Tasks</h1>
           <div class="header-actions">
             <div class="view-toggles">
               <button 
@@ -54,7 +54,7 @@ import { Category } from '../../core/models/category.models';
                 (click)="setViewMode('grid')"
               >
                 <mat-icon>view_module</mat-icon>
-                Kart Görünümü
+                Card view
               </button>
               <button 
                 mat-button 
@@ -62,12 +62,12 @@ import { Category } from '../../core/models/category.models';
                 (click)="setViewMode('kanban')"
               >
                 <mat-icon>view_kanban</mat-icon>
-                Kanban Tahtası
+                Kanban board
               </button>
             </div>
             <button mat-raised-button color="primary" (click)="createTask()">
               <mat-icon>add</mat-icon>
-              Yeni Görev
+              New task
             </button>
           </div>
         </div>
@@ -78,56 +78,56 @@ import { Category } from '../../core/models/category.models';
           <mat-card-content>
             <div class="filters-container">
               <mat-form-field appearance="outline" class="search-field">
-                <mat-label>Görev ara...</mat-label>
+                <mat-label>Search tasks…</mat-label>
                 <input 
                   matInput 
                   [(ngModel)]="searchQuery" 
                   (ngModelChange)="onSearchChange()"
-                  placeholder="Görev başlığı veya açıklama"
+                  placeholder="Task title or description"
                 >
                 <mat-icon matSuffix>search</mat-icon>
               </mat-form-field>
 
               <mat-form-field appearance="outline">
-                <mat-label>Durum</mat-label>
+                <mat-label>Status</mat-label>
                 <mat-select [(ngModel)]="selectedStatus" (ngModelChange)="applyFilters()">
-                  <mat-option value="">Tümü</mat-option>
-                  <mat-option [value]="0">Beklemede</mat-option>
-                  <mat-option [value]="1">Devam Ediyor</mat-option>
-                  <mat-option [value]="2">Tamamlandı</mat-option>
-                  <mat-option [value]="3">İptal Edildi</mat-option>
+                  <mat-option value="">All</mat-option>
+                  <mat-option [value]="0">Pending</mat-option>
+                  <mat-option [value]="1">In progress</mat-option>
+                  <mat-option [value]="2">Completed</mat-option>
+                  <mat-option [value]="3">Canceled</mat-option>
                 </mat-select>
               </mat-form-field>
 
               <mat-form-field appearance="outline">
-                <mat-label>Öncelik</mat-label>
+                <mat-label>Priority</mat-label>
                 <mat-select [(ngModel)]="selectedPriority" (ngModelChange)="applyFilters()">
-                  <mat-option value="">Tümü</mat-option>
-                  <mat-option [value]="1">Düşük</mat-option>
+                  <mat-option value="">All</mat-option>
+                  <mat-option [value]="1">Low</mat-option>
                   <mat-option [value]="2">Normal</mat-option>
-                  <mat-option [value]="3">Yüksek</mat-option>
-                  <mat-option [value]="4">Acil</mat-option>
-                  <mat-option [value]="5">Kritik</mat-option>
+                  <mat-option [value]="3">High</mat-option>
+                  <mat-option [value]="4">Urgent</mat-option>
+                  <mat-option [value]="5">Critical</mat-option>
                 </mat-select>
               </mat-form-field>
 
               <mat-form-field appearance="outline">
-                <mat-label>Sıralama</mat-label>
+                <mat-label>Sort by</mat-label>
                 <mat-select [(ngModel)]="selectedSort" (ngModelChange)="applyFilters()">
-                  <mat-option value="">Varsayılan</mat-option>
-                  <mat-option value="title_asc">Başlık (A-Z)</mat-option>
-                  <mat-option value="title_desc">Başlık (Z-A)</mat-option>
-                  <mat-option value="priority_desc">Öncelik (Yüksek-Düşük)</mat-option>
-                  <mat-option value="priority_asc">Öncelik (Düşük-Yüksek)</mat-option>
-                  <mat-option value="dueDate_asc">Bitiş Tarihi (Yakın-Uzak)</mat-option>
-                  <mat-option value="dueDate_desc">Bitiş Tarihi (Uzak-Yakın)</mat-option>
-                  <mat-option value="created_desc">Yeni Oluşturulan</mat-option>
-                  <mat-option value="created_asc">Eski Oluşturulan</mat-option>
+                  <mat-option value="">Default</mat-option>
+                  <mat-option value="title_asc">Title (A–Z)</mat-option>
+                  <mat-option value="title_desc">Title (Z–A)</mat-option>
+                  <mat-option value="priority_desc">Priority (high to low)</mat-option>
+                  <mat-option value="priority_asc">Priority (low to high)</mat-option>
+                  <mat-option value="dueDate_asc">Due date (earliest first)</mat-option>
+                  <mat-option value="dueDate_desc">Due date (latest first)</mat-option>
+                  <mat-option value="created_desc">Newest first</mat-option>
+                  <mat-option value="created_asc">Oldest first</mat-option>
 
                 </mat-select>
               </mat-form-field>
 
-              <button mat-icon-button (click)="clearFilters()" title="Filtreleri Temizle">
+              <button mat-icon-button (click)="clearFilters()" title="Clear filters">
                 <mat-icon>clear</mat-icon>
               </button>
             </div>
@@ -146,11 +146,11 @@ import { Category } from '../../core/models/category.models';
               <mat-card-content>
                 <div class="empty-content">
                   <mat-icon class="empty-icon">assignment</mat-icon>
-                  <h2>Görev bulunamadı</h2>
-                  <p>Yeni görev oluşturmaya başlayın.</p>
+                  <h2>No tasks found</h2>
+                  <p>Create a task or change your filters.</p>
                   <button mat-raised-button color="primary" (click)="createTask()">
                     <mat-icon>add</mat-icon>
-                    Yeni Görev Oluştur
+                    Create task
                   </button>
                 </div>
               </mat-card-content>
@@ -201,7 +201,7 @@ import { Category } from '../../core/models/category.models';
         color="primary" 
         class="fab-add"
         (click)="createTask()"
-        title="Yeni Görev Ekle"
+        title="Add task"
       >
         <mat-icon>add</mat-icon>
       </button>
@@ -363,7 +363,7 @@ export class TaskListComponent implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.notificationService.showError("Görevler yüklenemedi.");
+        this.notificationService.showError("Could not load tasks.");
         this.applyFilters();
         this.loading.set(false);
       }
@@ -379,10 +379,10 @@ export class TaskListComponent implements OnInit {
 
     // Apply search filter
     if (this.searchQuery.trim()) {
-      const query = this.searchQuery.toLocaleLowerCase('tr').trim();
+      const query = this.searchQuery.toLocaleLowerCase('en').trim();
       filtered = filtered.filter(task => 
-        task.title.toLocaleLowerCase('tr').includes(query) ||
-        task.description?.toLocaleLowerCase('tr').includes(query)
+        task.title.toLocaleLowerCase('en').includes(query) ||
+        task.description?.toLocaleLowerCase('en').includes(query)
       );
     }
 
@@ -464,23 +464,23 @@ export class TaskListComponent implements OnInit {
       next: updated => {
         this.allTasks.update(tasks => tasks.map(t => t.id === updated.id ? updated : t));
         this.applyFilters();
-        this.notificationService.showSuccess('Görev durumu güncellendi.');
+        this.notificationService.showSuccess('Task status updated.');
       },
       error: () => {
         this.loadTasks();
-        this.notificationService.showError('Görev durumu kaydedilemedi.');
+        this.notificationService.showError('Could not save task status.');
       }
     });
   }
 
   private getStatusText(status: TaskStatus): string {
     const statusMap = {
-      [TaskStatus.Pending]: 'Beklemede',
-      [TaskStatus.InProgress]: 'Devam Ediyor',
-      [TaskStatus.Completed]: 'Tamamlandı',
-      [TaskStatus.Canceled]: 'İptal Edildi'
+      [TaskStatus.Pending]: 'Pending',
+      [TaskStatus.InProgress]: 'In progress',
+      [TaskStatus.Completed]: 'Completed',
+      [TaskStatus.Canceled]: 'Canceled'
     };
-    return statusMap[status] || 'Bilinmeyen';
+    return statusMap[status] || 'Unknown';
   }
 
   private loadCategories(): void {
@@ -517,7 +517,7 @@ export class TaskListComponent implements OnInit {
   }
 
   deleteTask(task: TaskItem): void {
-    this.dialogService.confirmDelete(task.title, 'görev').subscribe(confirmed => {
+    this.dialogService.confirmDelete(task.title, 'task').subscribe(confirmed => {
       if (confirmed) {
         try {
           this.taskService.remove(task.id).subscribe({
@@ -527,23 +527,23 @@ export class TaskListComponent implements OnInit {
               this.applyFilters();
               
               this.notificationService.showSuccess(
-                `"${task.title}" görevi başarıyla silindi.`,
-                'Tamam',
+                `Deleted “${task.title}”.`,
+                'OK',
                 3000
               );
             },
             error: () => {
               this.notificationService.showError(
-                'Görev silinirken bir hata oluştu.',
-                'Tamam',
+                'Could not delete the task.',
+                'OK',
                 5000
               );
             }
           });
         } catch (error) {
           this.notificationService.showError(
-            'Görev silinirken bir hata oluştu.',
-            'Tamam',
+            'Could not delete the task.',
+            'OK',
             5000
           );
         }
@@ -563,31 +563,31 @@ export class TaskListComponent implements OnInit {
           this.allTasks.set(tasks);
           this.applyFilters();
           this.notificationService.showSuccess(
-            `"${task.title}" görevi tamamlandı olarak işaretlendi.`,
-            'Tamam',
+            `Marked “${task.title}” as complete.`,
+            'OK',
             4000
           );
         },
         error: () => {
           this.notificationService.showError(
-            'Görev güncellenirken bir hata oluştu.',
-            'Tamam'
+            'Could not update the task.',
+            'OK'
           );
         }
       });
     } catch (error) {
       this.notificationService.showError(
-        'Görev güncellenirken bir hata oluştu.',
-        'Tamam'
+        'Could not update the task.',
+        'OK'
       );
     }
   }
 
   archiveTask(task: TaskItem): void {
     this.dialogService.confirmAction(
-      'Görevi Arşivle',
-      `"${task.title}" görevini arşivlemek istediğinizden emin misiniz?`,
-      'Arşivle'
+      'Archive task',
+      `Archive “${task.title}”?`,
+      'Archive'
     ).subscribe(confirmed => {
       if (confirmed) {
         try {
@@ -601,22 +601,22 @@ export class TaskListComponent implements OnInit {
               this.allTasks.set(tasks);
               this.applyFilters();
               this.notificationService.showInfo(
-                `"${task.title}" görevi arşivlendi.`,
-                'Tamam',
+                `Archived “${task.title}”.`,
+                'OK',
                 3000
               );
             },
             error: () => {
               this.notificationService.showError(
-                'Görev arşivlenirken bir hata oluştu.',
-                'Tamam'
+                'Could not archive the task.',
+                'OK'
               );
             }
           });
         } catch (error) {
           this.notificationService.showError(
-            'Görev arşivlenirken bir hata oluştu.',
-            'Tamam'
+            'Could not archive the task.',
+            'OK'
           );
         }
       }

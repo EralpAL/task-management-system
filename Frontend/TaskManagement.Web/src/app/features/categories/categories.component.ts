@@ -27,13 +27,13 @@ import { TaskItem } from '../../core/models/task.models';
   template: `
     <div class="categories-container">
       <div class="categories-header">
-        <h1>Kategoriler</h1>
+        <h1>Categories</h1>
       </div>
 
       @if (loading()) {
         <div class="loading-container">
           <mat-icon class="loading-icon">refresh</mat-icon>
-          <p>Kategoriler yükleniyor...</p>
+          <p>Loading categories…</p>
         </div>
       } @else if (categories().length === 0) {
         <div class="empty-state">
@@ -41,8 +41,8 @@ import { TaskItem } from '../../core/models/task.models';
             <mat-card-content>
               <div class="empty-content">
                 <mat-icon class="empty-icon">category</mat-icon>
-                <h2>Henüz kategori yok</h2>
-                <p>Görevlerinizi organize etmek için kategoriler oluşturun.</p>
+                <h2>No categories yet</h2>
+                <p>Create a category to organize your tasks.</p>
               </div>
             </mat-card-content>
           </mat-card>
@@ -60,7 +60,7 @@ import { TaskItem } from '../../core/models/task.models';
                         <div class="category-stats">
                           <mat-chip class="task-count-chip">
                             <mat-icon>assignment</mat-icon>
-                            {{ getCategoryTaskCount(category.id) }} görev
+                            {{ getCategoryTaskCount(category.id) }} {{ getCategoryTaskCount(category.id) === 1 ? 'task' : 'tasks' }}
                           </mat-chip>
                         </div>
                       </div>
@@ -77,7 +77,7 @@ import { TaskItem } from '../../core/models/task.models';
                   <mat-expansion-panel-header>
                     <mat-panel-title>
                       <mat-icon>list</mat-icon>
-                      Görevler ({{ getCategoryTaskCount(category.id) }})
+                      Tasks ({{ getCategoryTaskCount(category.id) }})
                     </mat-panel-title>
                   </mat-expansion-panel-header>
                   
@@ -85,7 +85,7 @@ import { TaskItem } from '../../core/models/task.models';
                     @if (getCategoryTasks(category.id).length === 0) {
                       <div class="no-tasks">
                         <mat-icon>info_outline</mat-icon>
-                        <p>Bu kategoride henüz görev yok.</p>
+                        <p>No tasks in this category yet.</p>
                       </div>
                     } @else {
                       @for (task of getCategoryTasks(category.id); track task.id) {
@@ -389,12 +389,12 @@ export class CategoriesComponent implements OnInit {
 
   getStatusText(status: number): string {
     const statusMap: { [key: number]: string } = {
-      0: 'Beklemede',
-      1: 'Devam Ediyor', 
-      2: 'Tamamlandı',
-      3: 'İptal Edildi'
+      0: 'Pending',
+      1: 'In progress',
+      2: 'Completed',
+      3: 'Canceled'
     };
-    return statusMap[status] || 'Bilinmeyen';
+    return statusMap[status] || 'Unknown';
   }
 
   getStatusClass(status: number): string {
@@ -409,11 +409,11 @@ export class CategoriesComponent implements OnInit {
 
   getPriorityText(priority: number): string {
     const priorityMap: { [key: number]: string } = {
-      1: 'Düşük',
+      1: 'Low',
       2: 'Normal',
-      3: 'Yüksek', 
-      4: 'Acil',
-      5: 'Kritik'
+      3: 'High',
+      4: 'Urgent',
+      5: 'Critical'
     };
     return priorityMap[priority] || 'Normal';
   }

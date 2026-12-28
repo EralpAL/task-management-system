@@ -18,30 +18,30 @@ export class ErrorHandlerService {
     }
     
     console.error('Unknown error:', error);
-    return 'Bilinmeyen bir hata oluştu';
+    return 'An unknown error occurred.';
   }
 
   private handleHttpError(error: HttpErrorResponse): string {
 
     switch (error.status) {
       case 0:
-        return 'Sunucuya bağlanılamıyor. İnternet bağlantınızı kontrol edin.';
+        return 'Cannot reach the server. Check your internet connection.';
       case 400:
         return this.handleValidationError(error);
       case 401:
-        return 'Oturum süreniz dolmuş. Lütfen tekrar giriş yapın.';
+        return 'Your session has expired. Please sign in again.';
       case 403:
-        return 'Bu işlem için yetkiniz bulunmuyor.';
+        return 'You do not have permission to do this.';
       case 404:
-        return 'İstenen kaynak bulunamadı.';
+        return 'The requested resource was not found.';
       case 409:
-        return 'Bu kayıt zaten mevcut.';
+        return 'This record already exists.';
       case 422:
-        return 'Gönderilen veriler geçersiz.';
+        return 'The submitted data is invalid.';
       case 500:
-        return 'Sunucu hatası oluştu. Lütfen daha sonra tekrar deneyin.';
+        return 'Server error. Try again later.';
       case 503:
-        return 'Sunucu şu anda bakımda. Lütfen daha sonra tekrar deneyin.';
+        return 'The server is undergoing maintenance. Try again later.';
       default:
         return error.error?.message || `HTTP ${error.status} - ${error.statusText}`;
     }
@@ -64,7 +64,7 @@ export class ErrorHandlerService {
       }
     }
     
-    return apiError?.message || 'Gönderilen veriler geçersiz.';
+    return apiError?.message || 'The submitted data is invalid.';
   }
 
   // Global error handler for unhandled errors
@@ -72,7 +72,7 @@ export class ErrorHandlerService {
     console.error('Global error:', error);
     
     const message = this.handle(error);
-    this.notificationService.showError(message, 'Tamam', 5000);
+    this.notificationService.showError(message, 'OK', 5000);
   }
 
   // Specific method for handling API validation errors in forms
@@ -84,5 +84,3 @@ export class ErrorHandlerService {
     return {};
   }
 }
-
-

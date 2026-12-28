@@ -93,31 +93,19 @@ export class CategoryChipComponent {
     
     const iconMap: Record<string, string> = {
       'work': 'work',
-      'iş': 'work',
       'personal': 'person',
-      'kişisel': 'person',
       'project': 'folder_special',
-      'proje': 'folder_special',
       'urgent': 'priority_high',
-      'acil': 'priority_high',
       'meeting': 'event',
-      'toplantı': 'event',
       'task': 'task_alt',
-      'görev': 'task_alt',
       'bug': 'bug_report',
-      'hata': 'bug_report',
       'feature': 'new_releases',
-      'özellik': 'new_releases',
       'research': 'search',
-      'araştırma': 'search',
       'documentation': 'description',
-      'dokümantasyon': 'description',
       'testing': 'quiz',
       'test': 'quiz',
       'design': 'palette',
-      'tasarım': 'palette',
       'development': 'code',
-      'geliştirme': 'code'
     };
 
     return iconMap[name] || 'category';

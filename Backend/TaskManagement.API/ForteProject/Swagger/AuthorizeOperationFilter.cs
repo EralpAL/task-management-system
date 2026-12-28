@@ -12,14 +12,14 @@ namespace ForteProject.Swagger
             var isAllowAnonymous = metadata.Any(m => m is AllowAnonymousAttribute);
             var hasAuthorize = metadata.Any(m => m is AuthorizeAttribute);
 
-            // Method seviyesinde [AllowAnonymous] varsa kilit eklemeyelim
+            // Skip the lock icon for anonymous actions
             if (isAllowAnonymous || !hasAuthorize)
             {
                 operation.Security?.Clear();
                 return;
             }
 
-            // Yetki isteyen endpoint: Bearer security şemasını ekle
+            // Add the bearer scheme for protected endpoints
             operation.Security ??= new List<OpenApiSecurityRequirement>();
             var securityRequirement = new OpenApiSecurityRequirement
             {
@@ -36,7 +36,7 @@ namespace ForteProject.Swagger
                 }
             };
 
-            // Aynı gereksinimi tekrar eklememek için kontrol
+            // Avoid duplicate security requirements
             var exists = operation.Security.Any(req => req.Keys.Any(k => k.Reference?.Id == "Bearer"));
             if (!exists)
             {
@@ -45,5 +45,3 @@ namespace ForteProject.Swagger
         }
     }
 }
-
-

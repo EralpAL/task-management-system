@@ -18,7 +18,7 @@ namespace ForteProject.Models
 
         public DateTime CreatedAt { get; set; }
 
-        // Navigation property: Bu kategoriye ait görevler
+        // Tasks in this category
         public ICollection<TaskItem> Tasks { get; set; } = new List<TaskItem>();
     }
 }

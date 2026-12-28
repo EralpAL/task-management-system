@@ -152,24 +152,16 @@ namespace ForteProject.Mapping
 
         private static string GetTimeAgo(DateTime dateTime)
         {
-            var timeSpan = DateTime.UtcNow.Subtract(dateTime);
+            var elapsed = DateTime.UtcNow - dateTime;
+            if (elapsed.TotalMinutes < 1) return "Just now";
+            if (elapsed.TotalHours < 1) return Ago((int)elapsed.TotalMinutes, "minute");
+            if (elapsed.TotalDays < 1) return Ago((int)elapsed.TotalHours, "hour");
+            if (elapsed.Days < 30) return Ago(elapsed.Days, "day");
+            if (elapsed.Days < 365) return Ago(elapsed.Days / 30, "month");
+            return Ago(elapsed.Days / 365, "year");
 
-            if (timeSpan <= TimeSpan.FromSeconds(60))
-                return "az önce";
-
-            if (timeSpan <= TimeSpan.FromMinutes(60))
-                return $"{timeSpan.Minutes} dakika önce";
-
-            if (timeSpan <= TimeSpan.FromHours(24))
-                return $"{timeSpan.Hours} saat önce";
-
-            if (timeSpan <= TimeSpan.FromDays(30))
-                return $"{timeSpan.Days} gün önce";
-
-            if (timeSpan <= TimeSpan.FromDays(365))
-                return $"{timeSpan.Days / 30} ay önce";
-
-            return $"{timeSpan.Days / 365} yıl önce";
+            static string Ago(int count, string unit) =>
+                $"{count} {unit}{(count == 1 ? "" : "s")} ago";
         }
     }
 }

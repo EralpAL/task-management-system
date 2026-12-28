@@ -19,7 +19,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Kategori listesi
+        /// List categories
         /// </summary>
         [HttpGet]
         [AllowAnonymous]
@@ -37,7 +37,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Kategori detayı
+        /// Get a category
         /// </summary>
         [HttpGet("{id}")]
         [AllowAnonymous]
@@ -55,7 +55,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Kategori ve görevleri ile birlikte
+        /// Get a category with its tasks
         /// </summary>
         [HttpGet("{id}/with-tasks")]
         [AllowAnonymous]
@@ -73,7 +73,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Tüm kategoriler ve görevleri ile birlikte
+        /// List categories with their tasks
         /// </summary>
         [HttpGet("with-tasks")]
         [AllowAnonymous]
@@ -91,7 +91,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Yeni kategori oluşturma
+        /// Create a category
         /// </summary>
         [HttpPost]
         public async Task<ActionResult<ApiResponseDto<CategoryDto>>> CreateCategory([FromBody] CreateCategoryDto createCategoryDto)
@@ -99,7 +99,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<CategoryDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<CategoryDto>.ErrorResult("Invalid token"));
             }
 
             if (!ModelState.IsValid)
@@ -123,7 +123,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Kategori güncelleme
+        /// Update a category
         /// </summary>
         [HttpPut("{id}")]
         public async Task<ActionResult<ApiResponseDto<CategoryDto>>> UpdateCategory(Guid id, [FromBody] UpdateCategoryDto updateCategoryDto)
@@ -131,7 +131,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<CategoryDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<CategoryDto>.ErrorResult("Invalid token"));
             }
 
             if (!ModelState.IsValid)
@@ -155,7 +155,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Kategori kısmi güncelleme (PATCH)
+        /// Update selected category fields
         /// </summary>
         [HttpPatch("{id}")]
         public async Task<ActionResult<ApiResponseDto<CategoryDto>>> PatchCategory(Guid id, [FromBody] UpdateCategoryDto updateCategoryDto)
@@ -163,7 +163,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<CategoryDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<CategoryDto>.ErrorResult("Invalid token"));
             }
 
             if (!ModelState.IsValid)
@@ -187,7 +187,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Kategori silme (görevler kategorisiz kalır)
+        /// Delete a category and keep its tasks uncategorized
         /// </summary>
         [HttpDelete("{id}")]
         public async Task<ActionResult<ApiResponseDto>> DeleteCategory(Guid id)
@@ -195,7 +195,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto.ErrorResult("Invalid token"));
             }
 
             var result = await _categoryService.DeleteCategoryAsync(id, userId.Value);
@@ -209,7 +209,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Kategori adı müsaitlik kontrolü
+        /// Check category name availability
         /// </summary>
         [HttpGet("check-name/{name}")]
         [AllowAnonymous]
@@ -218,11 +218,11 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             var isAvailable = await _categoryService.IsCategoryNameAvailableAsync(name, userId);
             return Ok(ApiResponseDto<bool>.SuccessResult(isAvailable, 
-                isAvailable ? "Kategori adı müsait" : "Kategori adı zaten kullanılıyor"));
+                isAvailable ? "Category name available" : "Category name already in use"));
         }
 
         /// <summary>
-        /// JWT token'dan kullanıcı ID'si alma
+        /// Read the user ID from the JWT
         /// </summary>
         private Guid? GetCurrentUserId()
         {
@@ -234,4 +234,4 @@ namespace ForteProject.Controllers
             return null;
         }
     }
-} 
+}

@@ -45,9 +45,9 @@ public class JwtServiceTests
     public void EditingTitlePreservesProgressAndStatus()
     {
         var task = new TaskItem { Progress = 65, Status = ForteProject.Enums.Status.InProgress };
-        Mapping.MappingProfile.Apply(new Dtos.UpdateTaskItemDto { Title = "Yeni başlık" }, task);
+        Mapping.MappingProfile.Apply(new Dtos.UpdateTaskItemDto { Title = "New title" }, task);
         var dto = Mapping.MappingProfile.ToTaskItemDto(task);
-        dto.Title.Should().Be("Yeni başlık");
+        dto.Title.Should().Be("New title");
         dto.Progress.Should().Be(65);
         dto.Status.Should().Be(ForteProject.Enums.Status.InProgress);
     }

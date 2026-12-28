@@ -18,7 +18,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Kullanıcı kaydı
+        /// Register a user
         /// </summary>
         [HttpPost("register")]
         [AllowAnonymous]
@@ -45,7 +45,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Kullanıcı girişi
+        /// Sign in
         /// </summary>
         [HttpPost("login")]
         [AllowAnonymous]
@@ -72,7 +72,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Kullanıcı çıkışı
+        /// Sign out
         /// </summary>
         [HttpPost("logout")]
         [Authorize]
@@ -81,7 +81,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto.ErrorResult("Invalid token"));
             }
 
             var result = await _userService.LogoutAsync(userId.Value);
@@ -89,7 +89,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Mevcut kullanıcı profili
+        /// Get the current profile
         /// </summary>
         [HttpGet("profile")]
         [Authorize]
@@ -98,7 +98,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<UserDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<UserDto>.ErrorResult("Invalid token"));
             }
 
             var result = await _userService.GetCurrentUserAsync(userId.Value);
@@ -112,7 +112,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Profil güncelleme
+        /// Update the profile
         /// </summary>
         [HttpPut("profile")]
         [Authorize]
@@ -121,7 +121,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<UserDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<UserDto>.ErrorResult("Invalid token"));
             }
 
             if (!ModelState.IsValid)
@@ -145,7 +145,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Şifre değiştirme
+        /// Change the password
         /// </summary>
         [HttpPost("change-password")]
         [Authorize]
@@ -154,7 +154,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto.ErrorResult("Invalid token"));
             }
 
             if (!ModelState.IsValid)
@@ -178,7 +178,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Kullanıcı istatistikleri
+        /// Get user statistics
         /// </summary>
         [HttpGet("statistics")]
         [Authorize]
@@ -187,7 +187,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<object>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<object>.ErrorResult("Invalid token"));
             }
 
             var result = await _userService.GetUserStatisticsAsync(userId.Value);
@@ -201,7 +201,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Kullanıcı adı müsaitlik kontrolü
+        /// Check username availability
         /// </summary>
         [HttpGet("check-username/{username}")]
         [AllowAnonymous]
@@ -209,11 +209,11 @@ namespace ForteProject.Controllers
         {
             var isAvailable = await _userService.IsUsernameAvailableAsync(username);
             return Ok(ApiResponseDto<bool>.SuccessResult(isAvailable, 
-                isAvailable ? "Kullanıcı adı müsait" : "Kullanıcı adı zaten kullanılıyor"));
+                isAvailable ? "Username available" : "Username already taken"));
         }
 
         /// <summary>
-        /// E-posta müsaitlik kontrolü
+        /// Check email availability
         /// </summary>
         [HttpGet("check-email/{email}")]
         [Authorize]
@@ -221,11 +221,11 @@ namespace ForteProject.Controllers
         {
             var isAvailable = await _userService.IsEmailAvailableAsync(email);
             return Ok(ApiResponseDto<bool>.SuccessResult(isAvailable, 
-                isAvailable ? "E-posta müsait" : "E-posta zaten kullanılıyor"));
+                isAvailable ? "Email available" : "Email already in use"));
         }
 
         /// <summary>
-        /// JWT token'dan kullanıcı ID'si alma
+        /// Read the user ID from the JWT
         /// </summary>
         private Guid? GetCurrentUserId()
         {
@@ -237,4 +237,4 @@ namespace ForteProject.Controllers
             return null;
         }
     }
-} 
+}

@@ -32,7 +32,7 @@ namespace ForteProject.Services
 
                 if (category == null)
                 {
-                    return ApiResponseDto<CategoryDto>.ErrorResult("Kategori bulunamadı");
+                    return ApiResponseDto<CategoryDto>.ErrorResult("Category not found");
                 }
 
                 var categoryDto = MappingProfile.ToCategoryDto(category);
@@ -41,7 +41,7 @@ namespace ForteProject.Services
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<CategoryDto>.ErrorResult("Kategori alınırken hata oluştu");
+                return ApiResponseDto<CategoryDto>.ErrorResult("Could not load category");
             }
         }
 
@@ -68,7 +68,7 @@ namespace ForteProject.Services
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<List<CategoryDto>>.ErrorResult("Kategoriler alınırken hata oluştu");
+                return ApiResponseDto<List<CategoryDto>>.ErrorResult("Could not load categories");
             }
         }
 
@@ -76,10 +76,10 @@ namespace ForteProject.Services
         {
             try
             {
-                // Kategori adı kontrolü
+                // Check the category name
                 if (!await IsCategoryNameAvailableAsync(createCategoryDto.Name, userId))
                 {
-                    return ApiResponseDto<CategoryDto>.ErrorResult("Bu kategori adı zaten kullanılıyor");
+                    return ApiResponseDto<CategoryDto>.ErrorResult("This category name is already in use");
                 }
 
                 var category = MappingProfile.ToCategory(createCategoryDto);
@@ -91,12 +91,12 @@ namespace ForteProject.Services
                 await _context.SaveChangesAsync();
 
                 var categoryDto = MappingProfile.ToCategoryDto(category);
-                return ApiResponseDto<CategoryDto>.SuccessResult(categoryDto, "Kategori başarıyla oluşturuldu");
+                return ApiResponseDto<CategoryDto>.SuccessResult(categoryDto, "Category created");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<CategoryDto>.ErrorResult("Kategori oluşturulurken hata oluştu");
+                return ApiResponseDto<CategoryDto>.ErrorResult("Could not create category");
             }
         }
 
@@ -109,32 +109,32 @@ namespace ForteProject.Services
 
                 if (category == null)
                 {
-                    return ApiResponseDto<CategoryDto>.ErrorResult("Kategori bulunamadı");
+                    return ApiResponseDto<CategoryDto>.ErrorResult("Category not found");
                 }
 
-                // Kategori adı kontrolü
+                // Check the category name
                 if (!string.IsNullOrEmpty(updateCategoryDto.Name) && 
                     !await IsCategoryNameAvailableAsync(updateCategoryDto.Name, userId, categoryId))
                 {
-                    return ApiResponseDto<CategoryDto>.ErrorResult("Bu kategori adı zaten kullanılıyor");
+                    return ApiResponseDto<CategoryDto>.ErrorResult("This category name is already in use");
                 }
 
                 MappingProfile.Apply(updateCategoryDto, category);
 
                 await _context.SaveChangesAsync();
 
-                // Güncellenmiş kategoriyi task count ile birlikte getir
+                // Reload the updated category with its task count
                 var updatedCategory = await _context.Categories
                     .Include(c => c.Tasks)
                     .FirstAsync(c => c.Id == categoryId);
 
                 var categoryDto = MappingProfile.ToCategoryDto(updatedCategory);
-                return ApiResponseDto<CategoryDto>.SuccessResult(categoryDto, "Kategori başarıyla güncellendi");
+                return ApiResponseDto<CategoryDto>.SuccessResult(categoryDto, "Category updated");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<CategoryDto>.ErrorResult("Kategori güncellenirken hata oluştu");
+                return ApiResponseDto<CategoryDto>.ErrorResult("Could not update category");
             }
         }
 
@@ -148,10 +148,10 @@ namespace ForteProject.Services
 
                 if (category == null)
                 {
-                    return ApiResponseDto.ErrorResult("Kategori bulunamadı");
+                    return ApiResponseDto.ErrorResult("Category not found");
                 }
 
-                // Kategoriye ait görevlerin CategoryId'sini null yap (SetNull)
+                // Keep tasks when deleting a category
                 foreach (var task in category.Tasks)
                 {
                     task.CategoryId = null;
@@ -160,12 +160,12 @@ namespace ForteProject.Services
                 _context.Categories.Remove(category);
                 await _context.SaveChangesAsync();
 
-                return ApiResponseDto.SuccessResult("Kategori başarıyla silindi");
+                return ApiResponseDto.SuccessResult("Category deleted");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto.ErrorResult("Kategori silinirken hata oluştu");
+                return ApiResponseDto.ErrorResult("Could not delete category");
             }
         }
 
@@ -191,7 +191,7 @@ namespace ForteProject.Services
 
                 if (category == null)
                 {
-                    return ApiResponseDto<CategoryWithTasksDto>.ErrorResult("Kategori bulunamadı");
+                    return ApiResponseDto<CategoryWithTasksDto>.ErrorResult("Category not found");
                 }
 
                 var categoryDto = MappingProfile.ToCategoryWithTasksDto(category);
@@ -200,7 +200,7 @@ namespace ForteProject.Services
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<CategoryWithTasksDto>.ErrorResult("Kategori görevleri alınırken hata oluştu");
+                return ApiResponseDto<CategoryWithTasksDto>.ErrorResult("Could not load tasks for this category");
             }
         }
 
@@ -232,7 +232,7 @@ namespace ForteProject.Services
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<List<CategoryWithTasksDto>>.ErrorResult("Kategoriler görevleri alınırken hata oluştu");
+                return ApiResponseDto<List<CategoryWithTasksDto>>.ErrorResult("Could not load categories with tasks");
             }
         }
 
@@ -262,35 +262,35 @@ namespace ForteProject.Services
             return !await query.AnyAsync();
         }
 
-        // Diğer metodlar için placeholder implementasyonlar
+        // Methods awaiting implementation
         public Task<ApiResponseDto<object>> GetCategoryStatisticsAsync(Guid categoryId, Guid userId)
         {
-            throw new NotImplementedException("Bu metod henüz implemente edilmedi");
+            throw new NotImplementedException("This method is not implemented yet");
         }
 
         public Task<ApiResponseDto<List<object>>> GetAllCategoriesStatisticsAsync(Guid userId)
         {
-            throw new NotImplementedException("Bu metod henüz implemente edilmedi");
+            throw new NotImplementedException("This method is not implemented yet");
         }
 
         public Task<ApiResponseDto> MoveCategoryTasksAsync(Guid fromCategoryId, Guid toCategoryId, Guid userId)
         {
-            throw new NotImplementedException("Bu metod henüz implemente edilmedi");
+            throw new NotImplementedException("This method is not implemented yet");
         }
 
         public Task<ApiResponseDto> DeleteCategoryAndTasksAsync(Guid categoryId, Guid userId)
         {
-            throw new NotImplementedException("Bu metod henüz implemente edilmedi");
+            throw new NotImplementedException("This method is not implemented yet");
         }
 
         public Task<ApiResponseDto<List<CategoryDto>>> GetCategoriesOrderedByTaskCountAsync(Guid userId)
         {
-            throw new NotImplementedException("Bu metod henüz implemente edilmedi");
+            throw new NotImplementedException("This method is not implemented yet");
         }
 
         public Task<ApiResponseDto<List<CategoryDto>>> GetEmptyCategoriesAsync(Guid userId)
         {
-            throw new NotImplementedException("Bu metod henüz implemente edilmedi");
+            throw new NotImplementedException("This method is not implemented yet");
         }
     }
 }

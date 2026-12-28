@@ -51,11 +51,11 @@ export class ThemeService {
     const theme = this.currentTheme();
     switch (theme) {
       case 'light':
-        return 'Açık Tema';
+        return 'Light theme';
       case 'dark':
-        return 'Koyu Tema';
+        return 'Dark theme';
       default:
-        return 'Açık Tema';
+        return 'Light theme';
     }
   }
 

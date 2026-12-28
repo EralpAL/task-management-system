@@ -28,14 +28,14 @@ export interface PaginationEvent {
     <div class="pagination-container">
       <div class="pagination-info">
         <span class="total-info">
-          Toplam {{ totalItems }} öğeden {{ startItem() }}-{{ endItem() }} arası gösteriliyor
+          Showing {{ startItem() }}–{{ endItem() }} of {{ totalItems }}
         </span>
       </div>
 
       <div class="pagination-controls">
         <div class="page-size-selector">
           <mat-form-field appearance="outline" class="page-size-field">
-            <mat-label>Sayfa Boyutu</mat-label>
+            <mat-label>Page size</mat-label>
             <mat-select [(ngModel)]="currentPageSize" (ngModelChange)="onPageSizeChange($event)">
               <mat-option [value]="5">5</mat-option>
               <mat-option [value]="10">10</mat-option>
@@ -51,7 +51,7 @@ export interface PaginationEvent {
             mat-icon-button 
             [disabled]="currentPage <= 1" 
             (click)="goToPage(1)"
-            title="İlk Sayfa"
+            title="First page"
           >
             <mat-icon>first_page</mat-icon>
           </button>
@@ -60,7 +60,7 @@ export interface PaginationEvent {
             mat-icon-button 
             [disabled]="currentPage <= 1" 
             (click)="goToPage(currentPage - 1)"
-            title="Önceki Sayfa"
+            title="Previous page"
           >
             <mat-icon>chevron_left</mat-icon>
           </button>
@@ -85,7 +85,7 @@ export interface PaginationEvent {
             mat-icon-button 
             [disabled]="currentPage >= totalPages()" 
             (click)="goToPage(currentPage + 1)"
-            title="Sonraki Sayfa"
+            title="Next page"
           >
             <mat-icon>chevron_right</mat-icon>
           </button>
@@ -94,7 +94,7 @@ export interface PaginationEvent {
             mat-icon-button 
             [disabled]="currentPage >= totalPages()" 
             (click)="goToPage(totalPages())"
-            title="Son Sayfa"
+            title="Last page"
           >
             <mat-icon>last_page</mat-icon>
           </button>

@@ -41,7 +41,7 @@ import { ErrorHandlerService } from '../../core/services/error-handler.service';
       <mat-card>
         <mat-card-header>
           <div class="form-header">
-            <h1>{{ isEditMode() ? 'Görevi Düzenle' : 'Yeni Görev Oluştur' }}</h1>
+            <h1>{{ isEditMode() ? 'Edit task' : 'Create task' }}</h1>
             <button mat-icon-button (click)="goBack()">
               <mat-icon>close</mat-icon>
             </button>
@@ -57,24 +57,24 @@ import { ErrorHandlerService } from '../../core/services/error-handler.service';
             <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" novalidate>
               <div class="form-row">
                 <mat-form-field appearance="outline" class="full-width">
-                  <mat-label>Görev Başlığı *</mat-label>
-                  <input matInput formControlName="title" placeholder="Görev başlığını girin">
+                  <mat-label>Task title *</mat-label>
+                  <input matInput formControlName="title" placeholder="Enter a task title">
                   @if (taskForm.get('title')?.hasError('required')) {
-                    <mat-error>Görev başlığı gereklidir</mat-error>
+                    <mat-error>Task title is required</mat-error>
                   }
                   @if (taskForm.get('title')?.hasError('minlength')) {
-                    <mat-error>Başlık en az 3 karakter olmalıdır</mat-error>
+                    <mat-error>Use at least 3 characters</mat-error>
                   }
                 </mat-form-field>
               </div>
 
               <div class="form-row">
                 <mat-form-field appearance="outline" class="full-width">
-                  <mat-label>Açıklama</mat-label>
+                  <mat-label>Description</mat-label>
                   <textarea 
                     matInput 
                     formControlName="description" 
-                    placeholder="Görev açıklamasını girin"
+                    placeholder="Describe the task"
                     rows="4"
                   ></textarea>
                 </mat-form-field>
@@ -82,12 +82,12 @@ import { ErrorHandlerService } from '../../core/services/error-handler.service';
 
               <div class="form-row two-columns">
                 <mat-form-field appearance="outline">
-                  <mat-label>Öncelik</mat-label>
+                  <mat-label>Priority</mat-label>
                   <mat-select formControlName="priority">
                     <mat-option [value]="1">
                       <div class="priority-option low">
                         <mat-icon>keyboard_arrow_down</mat-icon>
-                        Düşük
+                        Low
                       </div>
                     </mat-option>
                     <mat-option [value]="2">
@@ -99,19 +99,19 @@ import { ErrorHandlerService } from '../../core/services/error-handler.service';
                     <mat-option [value]="3">
                       <div class="priority-option high">
                         <mat-icon>keyboard_arrow_up</mat-icon>
-                        Yüksek
+                        High
                       </div>
                     </mat-option>
                     <mat-option [value]="4">
                       <div class="priority-option urgent">
                         <mat-icon>warning</mat-icon>
-                        Acil
+                        Urgent
                       </div>
                     </mat-option>
                     <mat-option [value]="5">
                       <div class="priority-option critical">
                         <mat-icon>priority_high</mat-icon>
-                        Kritik
+                        Critical
                       </div>
                     </mat-option>
                   </mat-select>
@@ -119,30 +119,30 @@ import { ErrorHandlerService } from '../../core/services/error-handler.service';
 
                 @if (isEditMode()) {
                   <mat-form-field appearance="outline">
-                    <mat-label>Durum</mat-label>
+                    <mat-label>Status</mat-label>
                     <mat-select formControlName="status">
                       <mat-option [value]="0">
                         <div class="status-option pending">
                           <mat-icon>radio_button_unchecked</mat-icon>
-                          Beklemede
+                          Pending
                         </div>
                       </mat-option>
                       <mat-option [value]="1">
                         <div class="status-option inprogress">
                           <mat-icon>hourglass_empty</mat-icon>
-                          Devam Ediyor
+                          In progress
                         </div>
                       </mat-option>
                       <mat-option [value]="2">
                         <div class="status-option completed">
                           <mat-icon>task_alt</mat-icon>
-                          Tamamlandı
+                          Completed
                         </div>
                       </mat-option>
                       <mat-option [value]="3">
                         <div class="status-option canceled">
                           <mat-icon>cancel</mat-icon>
-                          İptal Edildi
+                          Canceled
                         </div>
                       </mat-option>
                     </mat-select>
@@ -152,9 +152,9 @@ import { ErrorHandlerService } from '../../core/services/error-handler.service';
 
               <div class="form-row two-columns">
                 <mat-form-field appearance="outline">
-                  <mat-label>Kategori</mat-label>
+                  <mat-label>Category</mat-label>
                   <mat-select formControlName="categoryId">
-                    <mat-option value="">Kategorisiz</mat-option>
+                    <mat-option value="">Uncategorized</mat-option>
                     @for (category of categories(); track category.id) {
                       <mat-option [value]="category.id">
                         {{ category.name }}
@@ -163,11 +163,11 @@ import { ErrorHandlerService } from '../../core/services/error-handler.service';
                   </mat-select>
                 </mat-form-field>
                 <mat-form-field appearance="outline">
-                  <mat-label>Bitiş tarihi</mat-label>
+                  <mat-label>Due date</mat-label>
                   <input matInput type="date" formControlName="dueDate">
                 </mat-form-field>
                 <div>
-                  <button mat-button type="button" (click)="quickAddCategory()">Yeni Kategori Ekle</button>
+                  <button mat-button type="button" (click)="quickAddCategory()">Add category</button>
                 </div>
               </div>
 
@@ -184,7 +184,7 @@ import { ErrorHandlerService } from '../../core/services/error-handler.service';
         <mat-card-actions>
           <div class="form-actions">
             <button mat-button type="button" (click)="goBack()">
-              İptal
+              Cancel
             </button>
             <button 
               mat-raised-button 
@@ -197,12 +197,12 @@ import { ErrorHandlerService } from '../../core/services/error-handler.service';
                 <ng-container>
                   <mat-icon>hourglass_empty</mat-icon>
                 </ng-container>
-                {{ isEditMode() ? 'Güncelleniyor...' : 'Oluşturuluyor...' }}
+                {{ isEditMode() ? 'Updating…' : 'Creating…' }}
               } @else {
                 <ng-container>
                   <mat-icon>{{ isEditMode() ? 'save' : 'add' }}</mat-icon>
                 </ng-container>
-                {{ isEditMode() ? 'Güncelle' : 'Oluştur' }}
+                {{ isEditMode() ? 'Update' : 'Create' }}
               }
             </button>
           </div>
@@ -474,8 +474,8 @@ export class TaskFormComponent implements OnInit {
         await firstValueFrom(this.taskService.update(this.taskId!, updateDto));
         
         this.notificationService.showSuccess(
-          'Görev başarıyla güncellendi.',
-          'Tamam',
+          'Task updated.',
+          'OK',
           3000
         );
       } else {
@@ -491,8 +491,8 @@ export class TaskFormComponent implements OnInit {
         await firstValueFrom(this.taskService.create(createDto));
         
         this.notificationService.showSuccess(
-          'Yeni görev başarıyla oluşturuldu.',
-          'Tamam',
+          'Task created.',
+          'OK',
           4000
         );
       }
@@ -502,7 +502,7 @@ export class TaskFormComponent implements OnInit {
     } catch (error: any) {
       const errorMessage = this.errorHandler.handle(error);
       this.error.set(errorMessage);
-      this.notificationService.showError(errorMessage, 'Tamam', 5000);
+      this.notificationService.showError(errorMessage, 'OK', 5000);
     } finally {
       this.submitting.set(false);
     }
@@ -527,7 +527,7 @@ export class TaskFormComponent implements OnInit {
   }
 
   async quickAddCategory(): Promise<void> {
-    const name = prompt('Yeni kategori adı:');
+    const name = prompt('New category name:');
     if (!name || !name.trim()) return;
     const color = DEFAULT_CATEGORY_COLORS[Math.floor(Math.random() * DEFAULT_CATEGORY_COLORS.length)];
     try {
@@ -535,9 +535,9 @@ export class TaskFormComponent implements OnInit {
       const updated = [...this.categories(), created];
       this.categories.set(updated);
       this.taskForm.patchValue({ categoryId: created.id });
-      this.notificationService.showSuccess('Kategori oluşturuldu.', 'Tamam', 2500);
+      this.notificationService.showSuccess('Category created.', 'OK', 2500);
     } catch (e) {
-      this.notificationService.showError('Kategori oluşturulamadı.', 'Tamam', 4000);
+      this.notificationService.showError('Could not create category.', 'OK', 4000);
     }
   }
 }

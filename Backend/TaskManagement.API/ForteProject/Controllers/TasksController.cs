@@ -21,7 +21,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Görev listesi - filtreleme ve sayfalama ile
+        /// Filter and paginate tasks
         /// </summary>
         [HttpGet]
         public async Task<ActionResult<ApiResponseDto<TaskListResponseDto>>> GetTasks([FromQuery] TaskFilterDto filterDto)
@@ -29,7 +29,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskListResponseDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskListResponseDto>.ErrorResult("Invalid token"));
             }
 
             var result = await _taskService.GetTasksAsync(filterDto, userId.Value);
@@ -43,7 +43,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Görev detayı
+        /// Get a task
         /// </summary>
         [HttpGet("{id}")]
         public async Task<ActionResult<ApiResponseDto<TaskItemDto>>> GetTask(Guid id)
@@ -51,7 +51,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Invalid token"));
             }
 
             var result = await _taskService.GetTaskByIdAsync(id, userId.Value);
@@ -65,7 +65,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Yeni görev oluşturma
+        /// Create a task
         /// </summary>
         [HttpPost]
         public async Task<ActionResult<ApiResponseDto<TaskItemDto>>> CreateTask([FromBody] CreateTaskItemDto createTaskItemDto)
@@ -73,7 +73,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Invalid token"));
             }
 
             if (!ModelState.IsValid)
@@ -97,7 +97,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Görev güncelleme
+        /// Update a task
         /// </summary>
         [HttpPut("{id}")]
         public async Task<ActionResult<ApiResponseDto<TaskItemDto>>> UpdateTask(Guid id, [FromBody] UpdateTaskItemDto updateTaskItemDto)
@@ -105,7 +105,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Invalid token"));
             }
 
             if (!ModelState.IsValid)
@@ -129,7 +129,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Görev silme
+        /// Delete a task
         /// </summary>
         [HttpDelete("{id}")]
         public async Task<ActionResult<ApiResponseDto>> DeleteTask(Guid id)
@@ -137,7 +137,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto.ErrorResult("Invalid token"));
             }
 
             var result = await _taskService.DeleteTaskAsync(id, userId.Value);
@@ -151,7 +151,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Görev durumu güncelleme
+        /// Update task status
         /// </summary>
         [HttpPatch("{id}/status")]
         public async Task<ActionResult<ApiResponseDto<TaskItemDto>>> UpdateTaskStatus(Guid id, [FromBody] UpdateTaskStatusRequest request)
@@ -159,7 +159,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Invalid token"));
             }
 
             var result = await _taskService.UpdateTaskStatusAsync(id, request.Status, userId.Value);
@@ -173,7 +173,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Görev öncelik güncelleme
+        /// Update task priority
         /// </summary>
         [HttpPatch("{id}/priority")]
         public async Task<ActionResult<ApiResponseDto<TaskItemDto>>> UpdateTaskPriority(Guid id, [FromBody] UpdateTaskPriorityRequest request)
@@ -181,7 +181,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Invalid token"));
             }
 
             var result = await _taskService.UpdateTaskPriorityAsync(id, request.Priority, userId.Value);
@@ -195,7 +195,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Görev ilerleme yüzdesi güncelleme
+        /// Update task progress
         /// </summary>
         [HttpPatch("{id}/progress")]
         public async Task<ActionResult<ApiResponseDto<TaskItemDto>>> UpdateTaskProgress(Guid id, [FromBody] UpdateTaskProgressDto updateProgressDto)
@@ -203,7 +203,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Invalid token"));
             }
 
             if (!ModelState.IsValid)
@@ -227,7 +227,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Görev tamamlama
+        /// Complete a task
         /// </summary>
         [HttpPost("{id}/complete")]
         public async Task<ActionResult<ApiResponseDto<TaskItemDto>>> CompleteTask(Guid id)
@@ -235,7 +235,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Invalid token"));
             }
 
             var result = await _taskService.CompleteTaskAsync(id, userId.Value);
@@ -249,7 +249,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Görev başlatma
+        /// Start a task
         /// </summary>
         [HttpPost("{id}/start")]
         public async Task<ActionResult<ApiResponseDto<TaskItemDto>>> StartTask(Guid id)
@@ -257,7 +257,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Invalid token"));
             }
 
             var result = await _taskService.StartTaskAsync(id, userId.Value);
@@ -271,7 +271,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Görev iptal etme
+        /// Cancel a task
         /// </summary>
         [HttpPost("{id}/cancel")]
         public async Task<ActionResult<ApiResponseDto<TaskItemDto>>> CancelTask(Guid id)
@@ -279,7 +279,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskItemDto>.ErrorResult("Invalid token"));
             }
 
             var result = await _taskService.CancelTaskAsync(id, userId.Value);
@@ -293,7 +293,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Görev özeti ve istatistikleri
+        /// Get task totals and statistics
         /// </summary>
         [HttpGet("summary")]
         public async Task<ActionResult<ApiResponseDto<TaskSummaryDto>>> GetTaskSummary()
@@ -301,7 +301,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskSummaryDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskSummaryDto>.ErrorResult("Invalid token"));
             }
 
             var result = await _taskService.GetTaskSummaryAsync(userId.Value);
@@ -315,7 +315,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Vadesi geçmiş görevler
+        /// List overdue tasks
         /// </summary>
         [HttpGet("overdue")]
         public async Task<ActionResult<ApiResponseDto<TaskListResponseDto>>> GetOverdueTasks([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
@@ -323,7 +323,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskListResponseDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskListResponseDto>.ErrorResult("Invalid token"));
             }
 
             var result = await _taskService.GetOverdueTasksAsync(userId.Value, page, pageSize);
@@ -337,7 +337,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Bugünkü görevler
+        /// List tasks due today
         /// </summary>
         [HttpGet("today")]
         public async Task<ActionResult<ApiResponseDto<TaskListResponseDto>>> GetTodayTasks()
@@ -345,7 +345,7 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskListResponseDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskListResponseDto>.ErrorResult("Invalid token"));
             }
 
             var result = await _taskService.GetTodayTasksAsync(userId.Value);
@@ -359,7 +359,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// JWT token'dan kullanıcı ID'si alma
+        /// Read the user ID from the JWT
         /// </summary>
         private Guid? GetCurrentUserId()
         {
@@ -382,4 +382,4 @@ namespace ForteProject.Controllers
     {
         public Priority Priority { get; set; }
     }
-} 
+}

@@ -1,6 +1,6 @@
 @ForteProject_HostAddress = http://localhost:5153
 
-### Test kullanıcı kaydı
+### Register a test user
 POST {{ForteProject_HostAddress}}/api/auth/register
 Content-Type: application/json
 
@@ -12,7 +12,7 @@ Content-Type: application/json
   "lastName": "User"
 }
 
-### Test kullanıcı girişi
+### Sign in as the test user
 POST {{ForteProject_HostAddress}}/api/auth/login
 Content-Type: application/json
 
@@ -21,10 +21,10 @@ Content-Type: application/json
   "password": "{{demoPassword}}"
 }
 
-### Kullanıcı adı müsaitlik kontrolü
+### Check username availability
 GET {{ForteProject_HostAddress}}/api/auth/check-username/testuser
 
-### E-posta müsaitlik kontrolü
+### Check email availability
 GET {{ForteProject_HostAddress}}/api/auth/check-email/test@example.com
 
 ### Swagger UI

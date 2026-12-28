@@ -8,23 +8,23 @@ import { ThemeService } from '../../../core/services/theme.service';
   imports: [RouterLink, RouterLinkActive],
   template: `
     <header>
-      <nav aria-label="Ana menü">
+      <nav aria-label="Main navigation">
         <a class="brand" routerLink="/"><i class="pi pi-check-square"></i>Forte</a>
         @if (auth.isAuthenticated()) {
           <div class="links">
-            <a routerLink="/dashboard" routerLinkActive="active">Genel bakış</a>
-            <a routerLink="/tasks" routerLinkActive="active">Görevler</a>
-            <a routerLink="/categories" routerLinkActive="active">Kategoriler</a>
+            <a routerLink="/dashboard" routerLinkActive="active">Overview</a>
+            <a routerLink="/tasks" routerLinkActive="active">Tasks</a>
+            <a routerLink="/categories" routerLinkActive="active">Categories</a>
           </div>
         }
-        <button (click)="theme.toggleTheme()" [attr.aria-label]="theme.isDark() ? 'Açık tema' : 'Koyu tema'">
+        <button (click)="theme.toggleTheme()" [attr.aria-label]="theme.isDark() ? 'Light theme' : 'Dark theme'">
           <i [class]="theme.isDark() ? 'pi pi-sun' : 'pi pi-moon'"></i>
         </button>
         @if (auth.isAuthenticated()) {
-          <button (click)="auth.logout()"><i class="pi pi-sign-out"></i> Çıkış</button>
+          <button (click)="auth.logout()"><i class="pi pi-sign-out"></i> Sign out</button>
         } @else {
-          <a class="account" routerLink="/register" routerLinkActive="hide">Hesap oluştur</a>
-          <a class="account" routerLink="/login" routerLinkActive="hide">Giriş yap</a>
+          <a class="account" routerLink="/register" routerLinkActive="hide">Create account</a>
+          <a class="account" routerLink="/login" routerLinkActive="hide">Sign in</a>
         }
       </nav>
     </header>`,

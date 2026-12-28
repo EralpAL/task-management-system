@@ -23,7 +23,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Göreve dosya ekleme
+        /// Attach a file to a task
         /// </summary>
         [HttpPost]
         public async Task<ActionResult<ApiResponseDto<TaskAttachmentDto>>> UploadAttachment(Guid taskId, [FromForm] CreateTaskAttachmentDto attachmentDto)
@@ -31,14 +31,14 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskAttachmentDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskAttachmentDto>.ErrorResult("Invalid token"));
             }
 
             // Validate task exists and belongs to user
             var taskExists = await _taskService.UserOwnsTaskAsync(taskId, userId.Value);
             if (!taskExists)
             {
-                return NotFound(ApiResponseDto<TaskAttachmentDto>.ErrorResult("Görev bulunamadı veya size ait değil"));
+                return NotFound(ApiResponseDto<TaskAttachmentDto>.ErrorResult("Task not found or access denied"));
             }
 
             attachmentDto.TaskId = taskId;
@@ -59,14 +59,14 @@ namespace ForteProject.Controllers
                 var file = attachmentDto.File;
                 if (file == null || file.Length == 0)
                 {
-                    return BadRequest(ApiResponseDto<TaskAttachmentDto>.ErrorResult("Dosya seçilmedi"));
+                    return BadRequest(ApiResponseDto<TaskAttachmentDto>.ErrorResult("No file selected"));
                 }
 
                 // Check file size (10MB max)
                 const long maxFileSize = 10 * 1024 * 1024;
                 if (file.Length > maxFileSize)
                 {
-                    return BadRequest(ApiResponseDto<TaskAttachmentDto>.ErrorResult("Dosya boyutu 10MB'dan büyük olamaz"));
+                    return BadRequest(ApiResponseDto<TaskAttachmentDto>.ErrorResult("File size cannot exceed 10 MB"));
                 }
 
                 // Check file extension
@@ -74,7 +74,7 @@ namespace ForteProject.Controllers
                 var fileExtension = Path.GetExtension(file.FileName).ToLowerInvariant();
                 if (!allowedExtensions.Contains(fileExtension))
                 {
-                    return BadRequest(ApiResponseDto<TaskAttachmentDto>.ErrorResult("Desteklenmeyen dosya türü"));
+                    return BadRequest(ApiResponseDto<TaskAttachmentDto>.ErrorResult("Unsupported file type"));
                 }
 
                 // Create uploads directory if it doesn't exist
@@ -119,13 +119,13 @@ namespace ForteProject.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Dosya yükleme hatası: {Message}", ex.Message);
-                return StatusCode(500, ApiResponseDto<TaskAttachmentDto>.ErrorResult("Dosya yükleme sırasında hata oluştu"));
+                _logger.LogError(ex, "File upload failed: {Message}", ex.Message);
+                return StatusCode(500, ApiResponseDto<TaskAttachmentDto>.ErrorResult("File upload failed"));
             }
         }
 
         /// <summary>
-        /// Görev eklerini listeleme
+        /// List task attachments
         /// </summary>
         [HttpGet]
         public async Task<ActionResult<ApiResponseDto<TaskAttachmentListDto>>> GetAttachments(Guid taskId)
@@ -133,14 +133,14 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto<TaskAttachmentListDto>.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto<TaskAttachmentListDto>.ErrorResult("Invalid token"));
             }
 
             // Validate task exists and belongs to user
             var taskExists = await _taskService.UserOwnsTaskAsync(taskId, userId.Value);
             if (!taskExists)
             {
-                return NotFound(ApiResponseDto<TaskAttachmentListDto>.ErrorResult("Görev bulunamadı veya size ait değil"));
+                return NotFound(ApiResponseDto<TaskAttachmentListDto>.ErrorResult("Task not found or access denied"));
             }
 
             var result = await _taskService.GetTaskAttachmentsAsync(taskId, userId.Value);
@@ -154,7 +154,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Ek dosya indirme
+        /// Download an attachment
         /// </summary>
         [HttpGet("{attachmentId}/download")]
         public async Task<ActionResult> DownloadAttachment(Guid taskId, Guid attachmentId)
@@ -181,7 +181,7 @@ namespace ForteProject.Controllers
             var filePath = Path.Combine(_environment.WebRootPath ?? _environment.ContentRootPath, attachment.FilePath);
             if (!System.IO.File.Exists(filePath))
             {
-                return NotFound("Dosya bulunamadı");
+                return NotFound("File not found");
             }
 
             var memory = new MemoryStream();
@@ -195,7 +195,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// Ek dosya silme
+        /// Delete an attachment
         /// </summary>
         [HttpDelete("{attachmentId}")]
         public async Task<ActionResult<ApiResponseDto>> DeleteAttachment(Guid taskId, Guid attachmentId)
@@ -203,14 +203,14 @@ namespace ForteProject.Controllers
             var userId = GetCurrentUserId();
             if (!userId.HasValue)
             {
-                return Unauthorized(ApiResponseDto.ErrorResult("Geçersiz token"));
+                return Unauthorized(ApiResponseDto.ErrorResult("Invalid token"));
             }
 
             // Validate task exists and belongs to user
             var taskExists = await _taskService.UserOwnsTaskAsync(taskId, userId.Value);
             if (!taskExists)
             {
-                return NotFound(ApiResponseDto.ErrorResult("Görev bulunamadı veya size ait değil"));
+                return NotFound(ApiResponseDto.ErrorResult("Task not found or access denied"));
             }
 
             var result = await _taskService.DeleteTaskAttachmentAsync(attachmentId, userId.Value);
@@ -224,7 +224,7 @@ namespace ForteProject.Controllers
         }
 
         /// <summary>
-        /// JWT token'dan kullanıcı ID'si alma
+        /// Read the user ID from the JWT
         /// </summary>
         private Guid? GetCurrentUserId()
         {

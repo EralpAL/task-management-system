@@ -32,7 +32,7 @@ import { ThemeService, Theme } from '../../../core/services/theme.service';
         [class.active]="themeService.currentTheme() === 'light'"
       >
         <mat-icon>light_mode</mat-icon>
-        <span>Açık Tema</span>
+        <span>Light theme</span>
       </button>
       
       <button 
@@ -41,7 +41,7 @@ import { ThemeService, Theme } from '../../../core/services/theme.service';
         [class.active]="themeService.currentTheme() === 'dark'"
       >
         <mat-icon>dark_mode</mat-icon>
-        <span>Koyu Tema</span>
+        <span>Dark theme</span>
       </button>
     </mat-menu>
   `,

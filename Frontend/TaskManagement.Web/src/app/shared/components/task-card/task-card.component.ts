@@ -63,29 +63,29 @@ import { InputTextModule } from 'primeng/inputtext';
           <mat-menu #taskMenu="matMenu">
             <button mat-menu-item (click)="onEdit()">
               <mat-icon>edit</mat-icon>
-              Düzenle
+              Edit
             </button>
             <button mat-menu-item (click)="onView()">
               <mat-icon>visibility</mat-icon>
-              Görüntüle
+              View
             </button>
             <mat-divider></mat-divider>
             @if (task.status !== taskStatus.Completed) {
               <button mat-menu-item (click)="onMarkComplete()">
                 <mat-icon>task_alt</mat-icon>
-                Tamamla
+                Complete
               </button>
             }
             @if (task.status !== taskStatus.Canceled) {
               <button mat-menu-item (click)="onArchive()">
                 <mat-icon>archive</mat-icon>
-                Arşivle
+                Archive
               </button>
             }
             <mat-divider></mat-divider>
             <button mat-menu-item (click)="onDelete()" class="delete-action">
               <mat-icon>delete</mat-icon>
-              Sil
+              Delete
             </button>
           </mat-menu>
         </div>
@@ -116,9 +116,9 @@ import { InputTextModule } from 'primeng/inputtext';
           }
         </div>
 
-        <!-- 🔽 İLERLEME: Input + Slider (PrimeNG) -->
+        <!-- Progress input and slider -->
         <div class="progress-block">
-          <label class="progress-label">İlerleme: {{ task.progress || 0 }}%</label>
+          <label class="progress-label">Progress {{ task.progress || 0 }}%</label>
           <div class="progress-controls">
             <input type="text" pInputText [(ngModel)]="task.progress" (ngModelChange)="emitProgress()" class="progress-input" placeholder="0-100" />
             <p-slider
@@ -138,18 +138,18 @@ import { InputTextModule } from 'primeng/inputtext';
           <div class="action-buttons">
             <button mat-button color="primary" (click)="onView()">
               <mat-icon>visibility</mat-icon>
-              Görüntüle
+              View
             </button>
             <button mat-button (click)="onEdit()">
               <mat-icon>edit</mat-icon>
-              Düzenle
+              Edit
             </button>
           </div>
           
           <div class="timestamps">
             @if (task.createdAt) {
               <small class="created-date">
-                Oluşturuldu: {{ task.createdAt | date:'dd/MM/yyyy' }}
+                Created {{ task.createdAt | date:'MMM d, yyyy' }}
               </small>
             }
           </div>
@@ -211,7 +211,7 @@ import { InputTextModule } from 'primeng/inputtext';
     .created-date { color:#999; font-size:.75rem; }
     .delete-action { color:#f44336 !important; }
 
-    /* 🔽 Progress alanı */
+    /* Progress controls */
     .progress-block { 
       margin-top: 16px; 
       padding: 12px; 
@@ -282,7 +282,7 @@ export class TaskCardComponent {
   @Output() markComplete = new EventEmitter<TaskItem>();
   @Output() archive = new EventEmitter<TaskItem>();
 
-  // 🔽 ilerleme değiştiğinde üst component'e haber vermek istersen
+  // Notify the parent when progress changes
   @Output() progressChange = new EventEmitter<{ id: string | number; progress: number }>();
 
   protected readonly taskStatus = TaskStatus;
@@ -290,14 +290,14 @@ export class TaskCardComponent {
   constructor(private taskService: TaskService) {}
 
   ngOnInit() {
-    // task.progress yoksa varsayılan 0 yap
+    // Default missing progress to zero
     // @ts-ignore
     if (this.task && (this.task.progress === undefined || this.task.progress === null)) {
       // @ts-ignore
       this.task.progress = 0;
     }
     
-    // Local storage'dan progress değerini yükle
+    // Restore progress from local storage
     this.loadProgressFromStorage();
   }
 
@@ -325,20 +325,20 @@ export class TaskCardComponent {
     const progress = (this.task as any).progress ?? 0;
     const taskId = (this.task as any).id ?? (this.task as any)._id;
     
-    // Backend'e kaydet
+    // Save progress to the API
     this.taskService.updateProgress(taskId, progress).subscribe({
       next: (updatedTask) => {
         console.log('✅ Progress saved to backend:', updatedTask);
-        // Üst component'e de haber ver
+        // Notify the parent component
         this.progressChange.emit({ id: taskId, progress: progress });
-        // Local storage'a kaydet
+        // Save to local storage
         this.saveProgressToStorage(progress);
       },
       error: (error) => {
         console.error('❌ Failed to save progress:', error);
-        // Hata durumunda da üst component'e haber ver
+        // Notify the parent even if the request fails
         this.progressChange.emit({ id: taskId, progress: progress });
-        // Local storage'a kaydet
+        // Save to local storage
         this.saveProgressToStorage(progress);
       }
     });
@@ -373,12 +373,12 @@ export class TaskCardComponent {
 
   getStatusText(status: TaskStatus): string {
     const statusMap = {
-      [TaskStatus.Pending]: 'Beklemede',
-      [TaskStatus.InProgress]: 'Devam Ediyor',
-      [TaskStatus.Completed]: 'Tamamlandı',
-      [TaskStatus.Canceled]: 'İptal Edildi'
+      [TaskStatus.Pending]: 'Pending',
+      [TaskStatus.InProgress]: 'In progress',
+      [TaskStatus.Completed]: 'Completed',
+      [TaskStatus.Canceled]: 'Canceled'
     };
-    return statusMap[status] || 'Bilinmeyen';
+    return statusMap[status] || 'Unknown';
   }
 
   getDueDateClass(dueDate: string): string {
@@ -418,11 +418,11 @@ export class TaskCardComponent {
 
   getPriorityText(priority: Priority): string {
     const texts = {
-      [Priority.Low]: 'Düşük',
+      [Priority.Low]: 'Low',
       [Priority.Normal]: 'Normal',
-      [Priority.High]: 'Yüksek',
-      [Priority.Urgent]: 'Acil',
-      [Priority.Critical]: 'Kritik'
+      [Priority.High]: 'High',
+      [Priority.Urgent]: 'Urgent',
+      [Priority.Critical]: 'Critical'
     };
     return texts[priority] || 'Normal';
   }
@@ -443,15 +443,14 @@ export class TaskCardComponent {
     const diffTime = due.getTime() - now.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
-    if (diffDays < 0) return 'Gecikmiş';
-    if (diffDays === 0) return 'Bugün';
-    if (diffDays === 1) return 'Yarın';
-    if (diffDays <= 3) return `${diffDays} gün kaldı`;
-    return `${diffDays} gün kaldı`;
+    if (diffDays < 0) return 'Overdue';
+    if (diffDays === 0) return 'Today';
+    if (diffDays === 1) return 'Tomorrow';
+    if (diffDays <= 3) return `${diffDays} days left`;
+    return `${diffDays} days left`;
   }
 
   getCategoryName(categoryId: string): string {
-    return this.categoryName || 'Kategori Yok';
+    return this.categoryName || 'Uncategorized';
   }
 }
-

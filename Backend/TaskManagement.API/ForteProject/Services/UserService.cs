@@ -22,28 +22,28 @@ namespace ForteProject.Services
         {
             try
             {
-                // Kullanıcıyı username veya email ile bul
+                // Find the user by username or email
                 var user = await _context.Users
                     .FirstOrDefaultAsync(u => u.Username == loginDto.UsernameOrEmail || u.Email == loginDto.UsernameOrEmail);
 
                 if (user == null)
                 {
-                    return ApiResponseDto<AuthResponseDto>.ErrorResult("Kullanıcı adı/e-posta veya şifre hatalı");
+                    return ApiResponseDto<AuthResponseDto>.ErrorResult("Incorrect username, email or password");
                 }
 
-                // Şifre kontrolü
+                // Verify the password
                 if (!BCrypt.Net.BCrypt.Verify(loginDto.Password, user.PasswordHash))
                 {
-                    return ApiResponseDto<AuthResponseDto>.ErrorResult("Kullanıcı adı/e-posta veya şifre hatalı");
+                    return ApiResponseDto<AuthResponseDto>.ErrorResult("Incorrect username, email or password");
                 }
 
-                // Aktif kullanıcı kontrolü
+                // Check account status
                 if (!user.IsActive)
                 {
-                    return ApiResponseDto<AuthResponseDto>.ErrorResult("Hesabınız deaktif durumda");
+                    return ApiResponseDto<AuthResponseDto>.ErrorResult("Your account is inactive");
                 }
 
-                // JWT token oluştur
+                // Issue a JWT
                 var token = _jwtService.GenerateToken(user);
                 var userDto = MappingProfile.ToUserDto(user);
 
@@ -54,12 +54,12 @@ namespace ForteProject.Services
                     User = userDto
                 };
 
-                return ApiResponseDto<AuthResponseDto>.SuccessResult(authResponse, "Giriş başarılı");
+                return ApiResponseDto<AuthResponseDto>.SuccessResult(authResponse, "Signed in successfully");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<AuthResponseDto>.ErrorResult("Giriş işlemi sırasında bir hata oluştu");
+                return ApiResponseDto<AuthResponseDto>.ErrorResult("Could not sign in");
             }
         }
 
@@ -67,18 +67,18 @@ namespace ForteProject.Services
         {
             try
             {
-                // Username ve email kontrolü
+                // Check username and email availability
                 if (!await IsUsernameAvailableAsync(createUserDto.Username))
                 {
-                    return ApiResponseDto<AuthResponseDto>.ErrorResult("Bu kullanıcı adı zaten kullanılıyor");
+                    return ApiResponseDto<AuthResponseDto>.ErrorResult("This username is already taken");
                 }
 
                 if (!await IsEmailAvailableAsync(createUserDto.Email))
                 {
-                    return ApiResponseDto<AuthResponseDto>.ErrorResult("Bu e-posta adresi zaten kullanılıyor");
+                    return ApiResponseDto<AuthResponseDto>.ErrorResult("This email address is already in use");
                 }
 
-                // Kullanıcı oluştur
+                // Create the user
                 var user = MappingProfile.ToUser(createUserDto);
                 user.Id = Guid.NewGuid();
                 user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(createUserDto.Password);
@@ -88,7 +88,7 @@ namespace ForteProject.Services
                 _context.Users.Add(user);
                 await _context.SaveChangesAsync();
 
-                // JWT token oluştur
+                // Issue a JWT
                 var token = _jwtService.GenerateToken(user);
                 var userDto = MappingProfile.ToUserDto(user);
 
@@ -99,20 +99,20 @@ namespace ForteProject.Services
                     User = userDto
                 };
 
-                return ApiResponseDto<AuthResponseDto>.SuccessResult(authResponse, "Kayıt başarılı");
+                return ApiResponseDto<AuthResponseDto>.SuccessResult(authResponse, "Registration successful");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<AuthResponseDto>.ErrorResult("Kayıt işlemi sırasında bir hata oluştu");
+                return ApiResponseDto<AuthResponseDto>.ErrorResult("Registration failed");
             }
         }
 
         public async Task<ApiResponseDto> LogoutAsync(Guid userId)
         {
-            // JWT stateless olduğu için server-side logout işlemi yok
+            // The client discards the stateless JWT on logout
             // Client-side'da token silinecek
-            return await Task.FromResult(ApiResponseDto.SuccessResult("Çıkış başarılı"));
+            return await Task.FromResult(ApiResponseDto.SuccessResult("Signed out successfully"));
         }
 
         public async Task<ApiResponseDto<UserDto>> GetUserByIdAsync(Guid userId)
@@ -122,7 +122,7 @@ namespace ForteProject.Services
                 var user = await _context.Users.FindAsync(userId);
                 if (user == null)
                 {
-                    return ApiResponseDto<UserDto>.ErrorResult("Kullanıcı bulunamadı");
+                    return ApiResponseDto<UserDto>.ErrorResult("User not found");
                 }
 
                 var userDto = MappingProfile.ToUserDto(user);
@@ -131,7 +131,7 @@ namespace ForteProject.Services
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<UserDto>.ErrorResult("Kullanıcı bilgileri alınırken hata oluştu");
+                return ApiResponseDto<UserDto>.ErrorResult("Could not load user details");
             }
         }
 
@@ -142,7 +142,7 @@ namespace ForteProject.Services
                 var user = await _context.Users.FirstOrDefaultAsync(u => u.Username == username);
                 if (user == null)
                 {
-                    return ApiResponseDto<UserDto>.ErrorResult("Kullanıcı bulunamadı");
+                    return ApiResponseDto<UserDto>.ErrorResult("User not found");
                 }
 
                 var userDto = MappingProfile.ToUserDto(user);
@@ -151,7 +151,7 @@ namespace ForteProject.Services
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<UserDto>.ErrorResult("Kullanıcı bilgileri alınırken hata oluştu");
+                return ApiResponseDto<UserDto>.ErrorResult("Could not load user details");
             }
         }
 
@@ -162,7 +162,7 @@ namespace ForteProject.Services
                 var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
                 if (user == null)
                 {
-                    return ApiResponseDto<UserDto>.ErrorResult("Kullanıcı bulunamadı");
+                    return ApiResponseDto<UserDto>.ErrorResult("User not found");
                 }
 
                 var userDto = MappingProfile.ToUserDto(user);
@@ -171,7 +171,7 @@ namespace ForteProject.Services
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<UserDto>.ErrorResult("Kullanıcı bilgileri alınırken hata oluştu");
+                return ApiResponseDto<UserDto>.ErrorResult("Could not load user details");
             }
         }
 
@@ -182,33 +182,33 @@ namespace ForteProject.Services
                 var user = await _context.Users.FindAsync(userId);
                 if (user == null)
                 {
-                    return ApiResponseDto<UserDto>.ErrorResult("Kullanıcı bulunamadı");
+                    return ApiResponseDto<UserDto>.ErrorResult("User not found");
                 }
 
-                // Username ve email kontrolü
+                // Check username and email availability
                 if (!string.IsNullOrEmpty(updateUserDto.Username) && !await IsUsernameAvailableAsync(updateUserDto.Username, userId))
                 {
-                    return ApiResponseDto<UserDto>.ErrorResult("Bu kullanıcı adı zaten kullanılıyor");
+                    return ApiResponseDto<UserDto>.ErrorResult("This username is already taken");
                 }
 
                 if (!string.IsNullOrEmpty(updateUserDto.Email) && !await IsEmailAvailableAsync(updateUserDto.Email, userId))
                 {
-                    return ApiResponseDto<UserDto>.ErrorResult("Bu e-posta adresi zaten kullanılıyor");
+                    return ApiResponseDto<UserDto>.ErrorResult("This email address is already in use");
                 }
 
-                // Güncelleme
+                // Apply changes
                 MappingProfile.Apply(updateUserDto, user);
                 user.UpdatedAt = DateTime.UtcNow;
 
                 await _context.SaveChangesAsync();
 
                 var userDto = MappingProfile.ToUserDto(user);
-                return ApiResponseDto<UserDto>.SuccessResult(userDto, "Kullanıcı bilgileri güncellendi");
+                return ApiResponseDto<UserDto>.SuccessResult(userDto, "User details updated");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<UserDto>.ErrorResult("Kullanıcı güncellenirken hata oluştu");
+                return ApiResponseDto<UserDto>.ErrorResult("Could not update user");
             }
         }
 
@@ -219,27 +219,27 @@ namespace ForteProject.Services
                 var user = await _context.Users.FindAsync(userId);
                 if (user == null)
                 {
-                    return ApiResponseDto.ErrorResult("Kullanıcı bulunamadı");
+                    return ApiResponseDto.ErrorResult("User not found");
                 }
 
-                // Mevcut şifre kontrolü
+                // Verify the current password
                 if (!BCrypt.Net.BCrypt.Verify(changePasswordDto.CurrentPassword, user.PasswordHash))
                 {
-                    return ApiResponseDto.ErrorResult("Mevcut şifre hatalı");
+                    return ApiResponseDto.ErrorResult("Incorrect current password");
                 }
 
-                // Yeni şifre hash'le
+                // Hash the new password
                 user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(changePasswordDto.NewPassword);
                 user.UpdatedAt = DateTime.UtcNow;
 
                 await _context.SaveChangesAsync();
 
-                return ApiResponseDto.SuccessResult("Şifre başarıyla değiştirildi");
+                return ApiResponseDto.SuccessResult("Password changed");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto.ErrorResult("Şifre değiştirilirken hata oluştu");
+                return ApiResponseDto.ErrorResult("Could not change password");
             }
         }
 
@@ -250,18 +250,18 @@ namespace ForteProject.Services
                 var user = await _context.Users.FindAsync(userId);
                 if (user == null)
                 {
-                    return ApiResponseDto.ErrorResult("Kullanıcı bulunamadı");
+                    return ApiResponseDto.ErrorResult("User not found");
                 }
 
                 _context.Users.Remove(user);
                 await _context.SaveChangesAsync();
 
-                return ApiResponseDto.SuccessResult("Kullanıcı silindi");
+                return ApiResponseDto.SuccessResult("User deleted");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto.ErrorResult("Kullanıcı silinirken hata oluştu");
+                return ApiResponseDto.ErrorResult("Could not delete user");
             }
         }
 
@@ -277,7 +277,7 @@ namespace ForteProject.Services
                 var user = await _context.Users.FindAsync(userId);
                 if (user == null)
                 {
-                    return ApiResponseDto.ErrorResult("Kullanıcı bulunamadı");
+                    return ApiResponseDto.ErrorResult("User not found");
                 }
 
                 user.IsActive = false;
@@ -285,12 +285,12 @@ namespace ForteProject.Services
 
                 await _context.SaveChangesAsync();
 
-                return ApiResponseDto.SuccessResult("Kullanıcı deaktif edildi");
+                return ApiResponseDto.SuccessResult("User deactivated");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto.ErrorResult("Kullanıcı deaktif edilirken hata oluştu");
+                return ApiResponseDto.ErrorResult("Could not deactivate user");
             }
         }
 
@@ -301,7 +301,7 @@ namespace ForteProject.Services
                 var user = await _context.Users.FindAsync(userId);
                 if (user == null)
                 {
-                    return ApiResponseDto.ErrorResult("Kullanıcı bulunamadı");
+                    return ApiResponseDto.ErrorResult("User not found");
                 }
 
                 user.IsActive = true;
@@ -309,12 +309,12 @@ namespace ForteProject.Services
 
                 await _context.SaveChangesAsync();
 
-                return ApiResponseDto.SuccessResult("Kullanıcı aktif edildi");
+                return ApiResponseDto.SuccessResult("User activated");
             }
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto.ErrorResult("Kullanıcı aktif edilirken hata oluştu");
+                return ApiResponseDto.ErrorResult("Could not activate user");
             }
         }
 
@@ -376,7 +376,7 @@ namespace ForteProject.Services
             catch (Exception ex)
             {
                 Serilog.Log.Error(ex, "Service operation failed");
-                return ApiResponseDto<object>.ErrorResult("İstatistikler alınırken hata oluştu");
+                return ApiResponseDto<object>.ErrorResult("Could not load statistics");
             }
         }
     }

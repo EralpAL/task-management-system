@@ -1,18 +1,27 @@
 # Forte
 
-Angular 20 ve ASP.NET Core 9 ile kişisel görev yönetimi. Görevleri liste veya Kanban görünümünde takip edebilir, öncelik ve bitiş tarihi belirleyebilir, kategorilerle düzenleyebilirsiniz.
+Forte is a personal task manager built with Angular 20, ASP.NET Core 9, and PostgreSQL. Use the overview to see recent tasks and track progress, then switch between task cards and a Kanban board to organize your work.
 
-## Kurulum
+**Language** — The interface, validation messages, API responses, and documentation are in English. Task titles, descriptions, and category names stay in the language you enter them in.
 
-Node.js 22.12+, npm, .NET 9 SDK, EF Core CLI 9 ve PostgreSQL gerekir. Komutlar depo kökünden başlayan iki ayrı PowerShell oturumu içindir.
+## Features
 
-### API
+- Create tasks with descriptions, priorities, categories, and due dates.
+- Search by title or description, filter by status or priority, and sort by date.
+- Drag tasks between board columns and track progress as a percentage.
+- Switch between light and dark themes.
 
-PostgreSQL bağlantı bilgilerini kendi kurulumunuza göre girin. Uygulama JWT anahtarını ve bağlantı dizesini ortam değişkenlerinden okur. Örnek komut her çalıştırıldığında yeni bir geliştirme anahtarı üretir ve önceki oturumları geçersiz kılar. Üretimde anahtarı gizli bilgi yöneticisinde saklayın.
+## Run locally
+
+Install Node.js 22.12 or later in the 22.x series, npm, the .NET 9 SDK, EF Core CLI 9, and PostgreSQL. Start PostgreSQL and open two PowerShell terminals at the repository root.
+
+### 1. Start the API
+
+Enter a connection string for your development database when prompted. The commands below generate a temporary JWT signing key. Generating a new key invalidates earlier sessions. Store a stable key in a secret manager for production.
 
 ~~~powershell
 Set-Location Backend/TaskManagement.API/ForteProject
-$env:ConnectionStrings__PostgreSQL = Read-Host "PostgreSQL bağlantı dizesi"
+$env:ConnectionStrings__PostgreSQL = Read-Host "PostgreSQL connection string"
 $key = New-Object byte[] 48
 [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($key)
 $env:JwtSettings__SecretKey = [Convert]::ToBase64String($key)
@@ -20,9 +29,11 @@ dotnet ef database update
 dotnet run --launch-profile http
 ~~~
 
-[Swagger](http://localhost:5153/swagger) geliştirme ortamında kullanılabilir. Geçişler eski demo kullanıcısını devre dışı bırakır. İlk giriş için yeni bir hesap oluşturun.
+Open [Swagger UI](http://localhost:5153/swagger) to explore the API in development. The migrations disable the legacy demo account. Create your own account in the web app.
 
-### Web
+### 2. Start the web app
+
+Run these commands in the second terminal.
 
 ~~~powershell
 Set-Location Frontend/TaskManagement.Web
@@ -30,9 +41,11 @@ npm ci
 npm start
 ~~~
 
-[Uygulamayı aç](http://127.0.0.1:4200). Geliştirme sunucusu /api isteklerini 5153 numaralı porta iletir. Üretimde aynı alan adında /api yolunu API sunucusuna yönlendirin ve Angular rotaları için index.html geri dönüşünü ayarlayın.
+Open [Forte](http://127.0.0.1:4200) and select **Create account**. The Angular development server forwards /api requests to port 5153.
 
-## Doğrulama
+## Tests and production build
+
+Run from the repository root with Chrome installed.
 
 ~~~powershell
 dotnet test Backend/TaskManagement.API/ForteProject.sln
@@ -41,4 +54,6 @@ npm test -- --watch=false --browsers=ChromeHeadless
 npm run build
 ~~~
 
-Chrome testleri API yanıtlarını taklit eder. Gerçek veritabanı üzerinde kayıt, giriş, görev ekleme, düzenleme ve sürükleyerek durum değiştirme akışlarını ayrıca doğrulayın.
+The browser tests use mocked API responses. Use the [manual checklist](Frontend/TaskManagement.Web/TESTING_CHECKLIST.md) to verify registration, sign-in, and task changes against a running database.
+
+For production, serve the Angular build from the same origin as the API. Forward /api requests to ASP.NET Core and route other application paths to index.html.

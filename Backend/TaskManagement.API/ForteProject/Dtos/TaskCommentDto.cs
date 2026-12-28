@@ -19,18 +19,18 @@ namespace ForteProject.Dtos
 
     public class CreateTaskCommentDto
     {
-        [Required(ErrorMessage = "Task ID zorunludur")]
+        [Required(ErrorMessage = "Task ID is required")]
         public Guid TaskId { get; set; }
 
-        [Required(ErrorMessage = "Yorum zorunludur")]
-        [StringLength(1000, ErrorMessage = "Yorum en fazla 1000 karakter olabilir")]
+        [Required(ErrorMessage = "Comment is required")]
+        [StringLength(1000, ErrorMessage = "Comment cannot exceed 1,000 characters")]
         public string Comment { get; set; } = string.Empty;
     }
 
     public class UpdateTaskCommentDto
     {
-        [Required(ErrorMessage = "Yorum zorunludur")]
-        [StringLength(1000, ErrorMessage = "Yorum en fazla 1000 karakter olabilir")]
+        [Required(ErrorMessage = "Comment is required")]
+        [StringLength(1000, ErrorMessage = "Comment cannot exceed 1,000 characters")]
         public string Comment { get; set; } = string.Empty;
     }
 
@@ -44,4 +44,4 @@ namespace ForteProject.Dtos
         public bool HasNextPage { get; set; }
         public bool HasPreviousPage { get; set; }
     }
-} 
+}

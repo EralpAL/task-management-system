@@ -30,6 +30,8 @@ describe('Forte', () => {
     const view = TestBed.createComponent(LoginComponent);
     view.detectChanges();
     expect(view.nativeElement.querySelectorAll('input').length).toBe(2);
+    expect(view.nativeElement.textContent).toContain('Welcome back');
+    expect(view.nativeElement.textContent).toContain('Sign in');
   });
 
   it('clears mismatch when the first password is corrected', () => {
@@ -66,6 +68,7 @@ describe('Forte', () => {
     http.expectOne('/api/tasks/summary').flush({data:{totalTasks:12, pendingTasks:2, completedTasks:10, inProgressTasks:0}});
     http.expectOne('/api/tasks?page=1&pageSize=5').flush({data:{tasks:[{id:'one', title:'Plan', priority:2, status:0}]}});
     view.detectChanges();
+    expect(view.nativeElement.textContent).toContain('Recent tasks');
     expect(view.nativeElement.textContent).toContain('Plan');
     expect(view.nativeElement.querySelector('strong').textContent).toBe('12');
   });

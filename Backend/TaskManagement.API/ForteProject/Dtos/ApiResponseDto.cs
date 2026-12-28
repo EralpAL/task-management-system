@@ -8,7 +8,7 @@ namespace ForteProject.Dtos
         public List<string> Errors { get; set; } = new();
         public DateTime Timestamp { get; set; } = DateTime.UtcNow;
 
-        public static ApiResponseDto<T> SuccessResult(T data, string message = "İşlem başarılı")
+        public static ApiResponseDto<T> SuccessResult(T data, string message = "Success")
         {
             return new ApiResponseDto<T>
             {
@@ -33,7 +33,7 @@ namespace ForteProject.Dtos
             return new ApiResponseDto<T>
             {
                 Success = false,
-                Message = "Doğrulama hataları",
+                Message = "Validation errors",
                 Errors = errors
             };
         }
@@ -41,7 +41,7 @@ namespace ForteProject.Dtos
 
     public class ApiResponseDto : ApiResponseDto<object>
     {
-        public static ApiResponseDto SuccessResult(string message = "İşlem başarılı")
+        public static ApiResponseDto SuccessResult(string message = "Success")
         {
             return new ApiResponseDto
             {
@@ -65,7 +65,7 @@ namespace ForteProject.Dtos
             return new ApiResponseDto
             {
                 Success = false,
-                Message = "Doğrulama hataları",
+                Message = "Validation errors",
                 Errors = errors
             };
         }
@@ -99,4 +99,4 @@ namespace ForteProject.Dtos
             HasPreviousPage = page > 1;
         }
     }
-} 
+}

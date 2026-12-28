@@ -16,41 +16,41 @@ namespace ForteProject.Dtos
 
     public class CreateUserDto
     {
-        [Required(ErrorMessage = "Kullanıcı adı zorunludur")]
-        [StringLength(50, ErrorMessage = "Kullanıcı adı en fazla 50 karakter olabilir")]
+        [Required(ErrorMessage = "Username is required")]
+        [StringLength(50, ErrorMessage = "Username cannot exceed 50 characters")]
         public string Username { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "E-posta zorunludur")]
-        [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi giriniz")]
-        [StringLength(100, ErrorMessage = "E-posta en fazla 100 karakter olabilir")]
+        [Required(ErrorMessage = "Email is required")]
+        [EmailAddress(ErrorMessage = "Enter a valid email address")]
+        [StringLength(100, ErrorMessage = "Email cannot exceed 100 characters")]
         public string Email { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Şifre zorunludur")]
-        [StringLength(100, MinimumLength = 6, ErrorMessage = "Şifre en az 6, en fazla 100 karakter olmalıdır")]
+        [Required(ErrorMessage = "Password is required")]
+        [StringLength(100, MinimumLength = 6, ErrorMessage = "Password must be between 6 and 100 characters")]
         public string Password { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Ad zorunludur")]
-        [StringLength(50, ErrorMessage = "Ad en fazla 50 karakter olabilir")]
+        [Required(ErrorMessage = "First name is required")]
+        [StringLength(50, ErrorMessage = "First name cannot exceed 50 characters")]
         public string FirstName { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Soyad zorunludur")]
-        [StringLength(50, ErrorMessage = "Soyad en fazla 50 karakter olabilir")]
+        [Required(ErrorMessage = "Last name is required")]
+        [StringLength(50, ErrorMessage = "Last name cannot exceed 50 characters")]
         public string LastName { get; set; } = string.Empty;
     }
 
     public class UpdateUserDto
     {
-        [StringLength(50, ErrorMessage = "Kullanıcı adı en fazla 50 karakter olabilir")]
+        [StringLength(50, ErrorMessage = "Username cannot exceed 50 characters")]
         public string? Username { get; set; }
 
-        [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi giriniz")]
-        [StringLength(100, ErrorMessage = "E-posta en fazla 100 karakter olabilir")]
+        [EmailAddress(ErrorMessage = "Enter a valid email address")]
+        [StringLength(100, ErrorMessage = "Email cannot exceed 100 characters")]
         public string? Email { get; set; }
 
-        [StringLength(50, ErrorMessage = "Ad en fazla 50 karakter olabilir")]
+        [StringLength(50, ErrorMessage = "First name cannot exceed 50 characters")]
         public string? FirstName { get; set; }
 
-        [StringLength(50, ErrorMessage = "Soyad en fazla 50 karakter olabilir")]
+        [StringLength(50, ErrorMessage = "Last name cannot exceed 50 characters")]
         public string? LastName { get; set; }
 
         public bool? IsActive { get; set; }
@@ -58,20 +58,20 @@ namespace ForteProject.Dtos
 
     public class LoginDto
     {
-        [Required(ErrorMessage = "Kullanıcı adı veya e-posta zorunludur")]
+        [Required(ErrorMessage = "Username or email is required")]
         public string UsernameOrEmail { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Şifre zorunludur")]
+        [Required(ErrorMessage = "Password is required")]
         public string Password { get; set; } = string.Empty;
     }
 
     public class ChangePasswordDto
     {
-        [Required(ErrorMessage = "Mevcut şifre zorunludur")]
+        [Required(ErrorMessage = "Current password is required")]
         public string CurrentPassword { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Yeni şifre zorunludur")]
-        [StringLength(100, MinimumLength = 6, ErrorMessage = "Şifre en az 6, en fazla 100 karakter olmalıdır")]
+        [Required(ErrorMessage = "New password is required")]
+        [StringLength(100, MinimumLength = 6, ErrorMessage = "Password must be between 6 and 100 characters")]
         public string NewPassword { get; set; } = string.Empty;
     }
-} 
+}

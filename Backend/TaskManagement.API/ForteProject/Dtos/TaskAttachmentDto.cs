@@ -19,10 +19,10 @@ namespace ForteProject.Dtos
 
     public class CreateTaskAttachmentDto
     {
-        [Required(ErrorMessage = "Task ID zorunludur")]
+        [Required(ErrorMessage = "Task ID is required")]
         public Guid TaskId { get; set; }
 
-        [Required(ErrorMessage = "Dosya zorunludur")]
+        [Required(ErrorMessage = "File is required")]
         public IFormFile File { get; set; } = null!;
     }
 
@@ -33,4 +33,4 @@ namespace ForteProject.Dtos
         public long TotalSize { get; set; }
         public string TotalSizeFormatted { get; set; } = string.Empty;
     }
-} 
+}

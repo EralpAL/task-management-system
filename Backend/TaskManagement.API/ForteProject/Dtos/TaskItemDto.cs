@@ -30,14 +30,14 @@ namespace ForteProject.Dtos
 
     public class CreateTaskItemDto
     {
-        [Required(ErrorMessage = "Başlık zorunludur")]
-        [StringLength(200, ErrorMessage = "Başlık en fazla 200 karakter olabilir")]
+        [Required(ErrorMessage = "Title is required")]
+        [StringLength(200, ErrorMessage = "Title cannot exceed 200 characters")]
         public string Title { get; set; } = string.Empty;
 
-        [StringLength(1000, ErrorMessage = "Açıklama en fazla 1000 karakter olabilir")]
+        [StringLength(1000, ErrorMessage = "Description cannot exceed 1,000 characters")]
         public string? Description { get; set; }
 
-        [Range(1, 5, ErrorMessage = "Öncelik 1-5 arasında olmalıdır")]
+        [Range(1, 5, ErrorMessage = "Priority must be between 1 and 5")]
         public Priority Priority { get; set; } = Priority.Normal;
 
         public Status Status { get; set; } = Status.Pending;
@@ -51,13 +51,13 @@ namespace ForteProject.Dtos
     {
         public bool ClearDueDate { get; set; }
         public bool ClearCategory { get; set; }
-        [StringLength(200, ErrorMessage = "Başlık en fazla 200 karakter olabilir")]
+        [StringLength(200, ErrorMessage = "Title cannot exceed 200 characters")]
         public string? Title { get; set; }
 
-        [StringLength(1000, ErrorMessage = "Açıklama en fazla 1000 karakter olabilir")]
+        [StringLength(1000, ErrorMessage = "Description cannot exceed 1,000 characters")]
         public string? Description { get; set; }
 
-        [Range(1, 5, ErrorMessage = "Öncelik 1-5 arasında olmalıdır")]
+        [Range(1, 5, ErrorMessage = "Priority must be between 1 and 5")]
         public Priority? Priority { get; set; }
 
         public Status? Status { get; set; }

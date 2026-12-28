@@ -18,12 +18,12 @@ export class DialogService {
     });
   }
 
-  confirmDelete(itemName: string, itemType: string = 'öğe'): Observable<boolean> {
+  confirmDelete(itemName: string, itemType: string = 'item'): Observable<boolean> {
     const dialogRef = this.openConfirmationDialog({
-      title: `${itemType} Sil`,
-      message: `"${itemName}" ${itemType.toLowerCase()}ini silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.`,
-      confirmText: 'Sil',
-      cancelText: 'İptal',
+      title: `Delete ${itemType}`,
+      message: `Delete “${itemName}”? You cannot undo this action.`,
+      confirmText: 'Delete',
+      cancelText: 'Cancel',
       type: 'danger',
       icon: 'delete_forever'
     });
@@ -31,12 +31,12 @@ export class DialogService {
     return dialogRef.afterClosed();
   }
 
-  confirmAction(title: string, message: string, confirmText: string = 'Onayla'): Observable<boolean> {
+  confirmAction(title: string, message: string, confirmText: string = 'Confirm'): Observable<boolean> {
     const dialogRef = this.openConfirmationDialog({
       title,
       message,
       confirmText,
-      cancelText: 'İptal',
+      cancelText: 'Cancel',
       type: 'warning',
       icon: 'warning'
     });
@@ -48,7 +48,7 @@ export class DialogService {
     const dialogRef = this.openConfirmationDialog({
       title,
       message,
-      confirmText: 'Tamam',
+      confirmText: 'OK',
       cancelText: '',
       type: 'info',
       icon: 'info'

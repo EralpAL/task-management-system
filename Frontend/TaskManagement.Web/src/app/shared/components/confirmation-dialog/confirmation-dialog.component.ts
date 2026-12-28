@@ -35,7 +35,7 @@ export interface ConfirmationDialogData {
           (click)="onCancel()"
           class="cancel-button"
         >
-          {{ data.cancelText || 'İptal' }}
+          {{ data.cancelText || 'Cancel' }}
         </button>
         
         <button 
@@ -44,7 +44,7 @@ export interface ConfirmationDialogData {
           (click)="onConfirm()"
           class="confirm-button"
         >
-          {{ data.confirmText || 'Onayla' }}
+          {{ data.confirmText || 'Confirm' }}
         </button>
       </div>
     </div>

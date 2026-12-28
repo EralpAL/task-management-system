@@ -42,9 +42,9 @@ export class AuthService {
     return this.http.post<any>(`${environment.apiUrl}/auth/login`, dto).pipe(
       map(response => {
         const data: AuthResponse = response.data;
-        if (!data?.token) throw new Error('Token bulunamadı');
+        if (!data?.token) throw new Error('Missing session token');
         const expiresAt = Date.parse(data.expiresAt ?? '');
-        if (!(expiresAt > Date.now())) throw new Error('Geçersiz oturum süresi');
+        if (!(expiresAt > Date.now())) throw new Error('Invalid session expiration time');
         this.setSession({ token: data.token, expiresInSeconds: (expiresAt - Date.now()) / 1000 });
         this.currentUser.set(data.user ?? null);
         return data;
@@ -52,7 +52,7 @@ export class AuthService {
       catchError(error => {
 
         const errorMsg = this.parseErrorMessage(error);
-        this.notificationService.showError(errorMsg, 'Tamam', 5000);
+        this.notificationService.showError(errorMsg, 'OK', 5000);
         return throwError(() => error);
       })
     );
@@ -72,7 +72,7 @@ export class AuthService {
       }),
       catchError(error => {
         const errorMsg = this.parseErrorMessage(error);
-        this.notificationService.showError(errorMsg || 'Kayıt başarısız. Lütfen bilgilerinizi kontrol edin.', 'Tamam', 5000);
+        this.notificationService.showError(errorMsg || 'Registration failed. Check your details and try again.', 'OK', 5000);
         return throwError(() => error);
       })
     );
@@ -92,7 +92,7 @@ export class AuthService {
   logout(): void {
     this.clearSession();
     this.router.navigateByUrl('/login');
-    this.notificationService.showInfo('Başarıyla çıkış yaptınız.', 'Tamam', 3000);
+    this.notificationService.showInfo('Signed out successfully.', 'OK', 3000);
 
   }
 
@@ -123,7 +123,7 @@ export class AuthService {
   setSession(params: { accessToken?: string; token?: string; expiresInSeconds?: number }): void {
     const token = params.accessToken ?? params.token;
     if (!token) {
-      throw new Error('Token bulunamadı.');
+      throw new Error('Missing session token.');
     }
     const expiresIn = params.expiresInSeconds ?? 86400; // 1 day default
     const expiresAt = Date.now() + expiresIn * 1000;
@@ -179,7 +179,7 @@ export class AuthService {
       }
     }
 
-    return 'Giriş başarısız. Lütfen bilgilerinizi kontrol edin.';
+    return 'Sign-in failed. Check your credentials and try again.';
   }
 
   private setupAutoLogout(expiresInSeconds: number): void {

@@ -73,25 +73,25 @@ import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
               <mat-menu #taskMenu="matMenu">
                 <button mat-menu-item (click)="editTask()">
                   <mat-icon>edit</mat-icon>
-                  Düzenle
+                  Edit
                 </button>
                 <mat-divider></mat-divider>
                 @if (task()!.status !== taskStatus.Completed) {
                   <button mat-menu-item (click)="markComplete()">
                     <mat-icon>task_alt</mat-icon>
-                    Tamamla
+                    Complete
                   </button>
                 }
                 @if (task()!.status !== taskStatus.Canceled) {
                   <button mat-menu-item (click)="archiveTask()">
                     <mat-icon>archive</mat-icon>
-                    Arşivle
+                    Archive
                   </button>
                 }
                 <mat-divider></mat-divider>
                 <button mat-menu-item (click)="deleteTask()" class="delete-action">
                   <mat-icon>delete</mat-icon>
-                  Sil
+                  Delete
                 </button>
               </mat-menu>
             </div>
@@ -101,7 +101,7 @@ import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
             <div class="task-content">
               @if (task()!.description) {
                 <div class="description-section">
-                  <h3>Açıklama</h3>
+                  <h3>Description</h3>
                   <p class="task-description">{{ task()!.description }}</p>
                 </div>
               }
@@ -111,7 +111,7 @@ import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
                   <div class="detail-item">
                     <div class="detail-label">
                       <mat-icon>schedule</mat-icon>
-                      Oluşturulma Tarihi
+                      Created
                     </div>
                     <div class="detail-value">
                       {{ task()!.createdAt | date:'dd MMMM yyyy, HH:mm' }}
@@ -122,7 +122,7 @@ import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
                     <div class="detail-item">
                       <div class="detail-label">
                         <mat-icon>event</mat-icon>
-                        Bitiş Tarihi
+                        Due date
                       </div>
                       <div class="detail-value" [class]="getDueDateClass(task()!.dueDate!)">
                         {{ task()!.dueDate | date:'dd MMMM yyyy' }}
@@ -137,7 +137,7 @@ import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
                     <div class="detail-item">
                       <div class="detail-label">
                         <mat-icon>category</mat-icon>
-                        Kategori
+                        Category
                       </div>
                       <div class="detail-value">
                         {{ getCategoryName(task()!.categoryId!) }}
@@ -149,7 +149,7 @@ import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
                     <div class="detail-item">
                       <div class="detail-label">
                         <mat-icon>person</mat-icon>
-                        Atanan Kişi
+                        Assigned to
                       </div>
                       <div class="detail-value">
                         {{ getAssigneeName(task()!.assigneeId!) }}
@@ -161,7 +161,7 @@ import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
                     <div class="detail-item">
                       <div class="detail-label">
                         <mat-icon>update</mat-icon>
-                        Son Güncelleme
+                        Last updated
                       </div>
                       <div class="detail-value">
                         {{ task()!.updatedAt | date:'dd MMMM yyyy, HH:mm' }}
@@ -179,13 +179,13 @@ import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
               <div class="primary-actions">
                 <button mat-raised-button color="primary" (click)="editTask()">
                   <mat-icon>edit</mat-icon>
-                  Düzenle
+                  Edit
                 </button>
                 
                 @if (task()!.status !== taskStatus.Completed) {
                   <button mat-raised-button color="accent" (click)="markComplete()">
                     <mat-icon>task_alt</mat-icon>
-                    Tamamla
+                    Complete
                   </button>
                 }
               </div>
@@ -193,7 +193,7 @@ import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
               <div class="secondary-actions">
                 <button mat-button (click)="goBack()">
                   <mat-icon>arrow_back</mat-icon>
-                  Geri Dön
+                  Go back
                 </button>
               </div>
             </div>
@@ -205,11 +205,11 @@ import { debounceTime, distinctUntilChanged, Subject, takeUntil } from 'rxjs';
             <mat-card-content>
               <div class="error-content">
                 <mat-icon class="error-icon">error_outline</mat-icon>
-                <h2>Görev Bulunamadı</h2>
-                <p>Aradığınız görev mevcut değil veya silinmiş olabilir.</p>
+                <h2>Task not found</h2>
+                <p>This task may have been deleted or is no longer available.</p>
                 <button mat-raised-button color="primary" (click)="goBack()">
                   <mat-icon>arrow_back</mat-icon>
-                  Görevlere Dön
+                  Back to tasks
                 </button>
               </div>
             </mat-card-content>
@@ -540,7 +540,7 @@ export class TaskDetailComponent implements OnInit {
 
           deleteTask(): void {
     const currentTask = this.task();
-    if (currentTask && confirm(`"${currentTask.title}" görevini silmek istediğinizden emin misiniz?`)) {
+    if (currentTask && confirm(`Delete “${currentTask.title}”?`)) {
       this.taskService.remove(currentTask.id).subscribe({
         next: () => this.router.navigate(['/tasks']),
         error: () => {}
@@ -565,13 +565,13 @@ export class TaskDetailComponent implements OnInit {
 
   getPriorityText(priority: Priority): string {
     const texts = {
-      [Priority.Low]: 'Düşük',
+      [Priority.Low]: 'Low',
       [Priority.Normal]: 'Normal',
-      [Priority.High]: 'Yüksek',
-      [Priority.Urgent]: 'Acil',
-      [Priority.Critical]: 'Kritik'
+      [Priority.High]: 'High',
+      [Priority.Urgent]: 'Urgent',
+      [Priority.Critical]: 'Critical'
     };
-    return texts[priority] || 'Orta';
+    return texts[priority] || 'Medium';
   }
 
   getStatusIcon(status: TaskStatus): string {
@@ -586,13 +586,13 @@ export class TaskDetailComponent implements OnInit {
 
   getStatusText(status: TaskStatus): string {
     const texts = {
-      [TaskStatus.Pending]: 'Beklemede',
-      [TaskStatus.InProgress]: 'Devam Ediyor',
-      [TaskStatus.Completed]: 'Tamamlandı',
-      [TaskStatus.Canceled]: 'İptal Edildi',
+      [TaskStatus.Pending]: 'Pending',
+      [TaskStatus.InProgress]: 'In progress',
+      [TaskStatus.Completed]: 'Completed',
+      [TaskStatus.Canceled]: 'Canceled',
 
     };
-    return texts[status] || 'Bilinmeyen';
+    return texts[status] || 'Unknown';
   }
 
   getDueDateClass(dueDate: string): string {
@@ -612,10 +612,10 @@ export class TaskDetailComponent implements OnInit {
     const diffTime = due.getTime() - now.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
-    if (diffDays < 0) return 'Gecikmiş';
-    if (diffDays === 0) return 'Bugün';
-    if (diffDays === 1) return 'Yarın';
-    if (diffDays <= 3) return 'Yaklaşıyor';
+    if (diffDays < 0) return 'Overdue';
+    if (diffDays === 0) return 'Today';
+    if (diffDays === 1) return 'Tomorrow';
+    if (diffDays <= 3) return 'Upcoming';
     return '';
   }
 

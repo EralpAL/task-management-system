@@ -8,7 +8,7 @@ namespace ForteProject.Models
 
         public string Title { get; set; } = null!;
 
-        public int Progress { get; set; } = 0; // 0-100 arası yüzde değeri
+        public int Progress { get; set; } = 0; // Percentage from 0 to 100
         public string? Description { get; set; }
 
         public Priority Priority { get; set; } = Priority.Low;

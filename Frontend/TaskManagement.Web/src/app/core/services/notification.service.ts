@@ -61,7 +61,7 @@ export class NotificationService {
       panelClass: this.getPanelClass(config.type || 'info')
     };
 
-    this.snackBar.open(config.message, config.action || 'Kapat', snackBarConfig);
+    this.snackBar.open(config.message, config.action || 'Close', snackBarConfig);
   }
 
   private getPanelClass(type: 'success' | 'error' | 'warning' | 'info'): string[] {

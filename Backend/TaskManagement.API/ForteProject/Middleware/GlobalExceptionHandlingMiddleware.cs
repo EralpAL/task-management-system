@@ -23,7 +23,7 @@ namespace ForteProject.Middleware
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Beklenmeyen bir hata oluştu: {Message}", ex.Message);
+                _logger.LogError(ex, "An unexpected error occurred: {Message}", ex.Message);
                 await HandleExceptionAsync(context, ex);
             }
         }
@@ -38,57 +38,57 @@ namespace ForteProject.Middleware
             {
                 case ArgumentNullException:
                     response.Success = false;
-                    response.Message = "Gerekli parametre eksik";
+                    response.Message = "Required parameter missing";
                     response.Errors.Add(exception.Message);
                     context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
                     break;
                     
                 case ArgumentException:
                     response.Success = false;
-                    response.Message = "Geçersiz parametre";
+                    response.Message = "Invalid parameter";
                     response.Errors.Add(exception.Message);
                     context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
                     break;
                     
                 case UnauthorizedAccessException:
                     response.Success = false;
-                    response.Message = "Yetkisiz erişim";
-                    response.Errors.Add("Bu işlem için yetkiniz bulunmuyor");
+                    response.Message = "Unauthorized access";
+                    response.Errors.Add("You do not have permission to do this");
                     context.Response.StatusCode = (int)HttpStatusCode.Unauthorized;
                     break;
                     
                 case KeyNotFoundException:
                     response.Success = false;
-                    response.Message = "Kaynak bulunamadı";
+                    response.Message = "Resource not found";
                     response.Errors.Add(exception.Message);
                     context.Response.StatusCode = (int)HttpStatusCode.NotFound;
                     break;
                     
                 case InvalidOperationException:
                     response.Success = false;
-                    response.Message = "Geçersiz işlem";
+                    response.Message = "Invalid operation";
                     response.Errors.Add(exception.Message);
                     context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
                     break;
                     
                 case NotImplementedException:
                     response.Success = false;
-                    response.Message = "Bu özellik henüz implemente edilmemiş";
-                    response.Errors.Add("Geliştirme aşamasında");
+                    response.Message = "This feature is not available yet";
+                    response.Errors.Add("In development");
                     context.Response.StatusCode = (int)HttpStatusCode.NotImplemented;
                     break;
                     
                 case TimeoutException:
                     response.Success = false;
-                    response.Message = "İşlem zaman aşımına uğradı";
-                    response.Errors.Add("Lütfen daha sonra tekrar deneyin");
+                    response.Message = "The operation timed out";
+                    response.Errors.Add("Please try again later");
                     context.Response.StatusCode = (int)HttpStatusCode.RequestTimeout;
                     break;
                     
                 default:
                     response.Success = false;
-                    response.Message = "Sunucu hatası oluştu";
-                    response.Errors.Add("Beklenmeyen bir hata oluştu, lütfen daha sonra tekrar deneyin");
+                    response.Message = "Server error";
+                    response.Errors.Add("An unexpected error occurred. Please try again later.");
                     context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
                     break;
             }
